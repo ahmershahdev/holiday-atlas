@@ -13,6 +13,10 @@ export const countries = Object.keys(index.countries)
 const countriesByCode = new Map(countries.map((country) => [country.code.toLowerCase(), country]));
 const calendars = new Map<number, Promise<Calendar>>();
 
+export function findCountry(code: string) {
+  return countriesByCode.get(code.toLowerCase());
+}
+
 export function calendarParams(code: string, year: string) {
   const country = countriesByCode.get(code);
   const calendarYear = years.find((candidate) => String(candidate) === year);
@@ -42,4 +46,9 @@ export async function getHolidays(code: string, year: number): Promise<Holiday[]
   return Object.entries(calendar).flatMap(([date, observances]) =>
     (observances[code] ?? []).map((name) => ({ date, name }))
   );
+}
+
+export async function getHolidaysOnDate(date: string) {
+  const calendar = await bundledCalendar(Number(date.slice(0, 4)));
+  return calendar[date] ?? {};
 }

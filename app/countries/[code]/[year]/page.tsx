@@ -68,6 +68,10 @@ export default async function CountryCalendar({ params }: Props) {
           <Link key={option} href={calendarPath(code, option)} aria-current={option === item.year ? "page" : undefined}>{option}</Link>
         ))}
       </nav>
+      <div className="calendar-actions">
+        {holidays.length > 0 && <a className="text-action" href={`${pathname}/calendar.ics`}>Download calendar (.ics)</a>}
+        {code === "au" && <Link className="text-action" href={`/regional?year=${year}`}>Australian state and territory holidays</Link>}
+      </div>
       {holidays.length > 0 ? (
           <ul className="annual-holidays" aria-label={`${year} public holidays`}>
             {holidays.map(({ date, name }, index) => (

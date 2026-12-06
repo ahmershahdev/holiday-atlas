@@ -2,8 +2,8 @@
 
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
-import { geoEquirectangular, geoGraticule10, geoPath } from "d3-geo";
-import { Component, useEffect, useRef, useState, type ComponentRef, type ReactNode } from "react";
+import { geoArea, geoCentroid, geoEquirectangular, geoGraticule10, geoPath } from "d3-geo";
+import { Component, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from "react";
 import { AdditiveBlending, CanvasTexture, SRGBColorSpace } from "three";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -15,6 +15,8 @@ const graticule = geoGraticule10();
 const width = 2048;
 const height = 1024;
 const initialCamera: [number, number, number] = [3.1, 1.05, -1.15];
+const projection = geoEquirectangular().scale(width / (2 * Math.PI)).translate([width / 2, height / 2]);
+const paths = geoPath(projection);
 
 const atmosphereVertex = `
   varying vec3 vNormal;
@@ -43,6 +45,8 @@ function Earth({ highlighted }: { highlighted: ReadonlySet<string> }) {
   const [imagery, setImagery] = useState<HTMLImageElement>();
   const textureRef = useRef<CanvasTexture | null>(null);
   const invalidate = useThree((state) => state.invalidate);
+  const outlines = useMemo(() => countries.map((country) => ({ id: String(country.id), path: new Path2D(paths(country) ?? "") })), []);
+  const gridPath = useMemo(() => new Path2D(paths(graticule) ?? ""), []);
 
   useEffect(() => {
     const canvas = document.createElement("canvas");
@@ -74,38 +78,32 @@ function Earth({ highlighted }: { highlighted: ReadonlySet<string> }) {
     const land = color("--map-land");
     const border = color("--map-border");
     const holidayBorder = color("--map-holiday-border");
-    const projection = geoEquirectangular().scale(width / (2 * Math.PI)).translate([width / 2, height / 2]);
-    const path = geoPath(projection, context);
     context.fillStyle = color("--map-ocean");
     context.fillRect(0, 0, width, height);
     if (imagery) {
       context.drawImage(imagery, 0, 0, width, height);
     } else {
-      context.beginPath();
-      path(graticule);
       context.strokeStyle = color("--map-grid");
       context.lineWidth = 1;
-      context.stroke();
+      context.stroke(gridPath);
     }
 
-    for (const country of countries) {
-      const active = highlighted.has(String(country.id));
-      context.beginPath();
-      path(country);
+    for (const outline of outlines) {
+      const active = highlighted.has(outline.id);
       if (active || !imagery) {
         context.globalAlpha = imagery ? 0.64 : 1;
         context.fillStyle = active ? holiday : land;
-        context.fill();
+        context.fill(outline.path);
       }
       context.globalAlpha = imagery && !active ? 0.32 : 1;
       context.strokeStyle = active ? (imagery ? holiday : holidayBorder) : border;
       context.lineWidth = active ? 1.55 : 1;
-      context.stroke();
+      context.stroke(outline.path);
     }
     context.globalAlpha = 1;
     map.needsUpdate = true;
     invalidate();
-  }, [highlighted, imagery, invalidate]);
+  }, [gridPath, highlighted, imagery, invalidate, outlines]);
 
   return (
     <>
@@ -143,13 +141,45 @@ class GlobeBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
-export default function Globe({ highlighted }: { highlighted: ReadonlySet<string> }) {
-  const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const [ready, setReady] = useState(false);
-  const [spinning, setSpinning] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+type Focus = { id: string; country: string };
+
+function centerCountry(orbit: ComponentRef<typeof OrbitControls>, id: string) {
+  const country = countries.find((item) => String(item.id) === id);
+  if (!country) return false;
+  const geometry = country.geometry;
+  const land = geometry.type === "MultiPolygon"
+    ? geometry.coordinates.map((coordinates) => ({ type: "Polygon" as const, coordinates }))
+      .reduce((largest, polygon) => geoArea(polygon) > geoArea(largest) ? polygon : largest)
+    : geometry;
+  const [longitude, latitude] = geoCentroid(land).map((degrees) => degrees * Math.PI / 180);
+  if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) return false;
+  const distance = orbit.getDistance();
+  orbit.autoRotate = false;
+  orbit.object.position.set(
+    distance * Math.cos(latitude) * Math.cos(longitude),
+    distance * Math.sin(latitude),
+    -distance * Math.cos(latitude) * Math.sin(longitude),
+  ).add(orbit.target);
+  orbit.update();
+  return true;
+}
+
+export default function Globe({ highlighted, focus }: { highlighted: ReadonlySet<string>; focus?: Focus }) {
+  const [orbit, setOrbit] = useState<ComponentRef<typeof OrbitControls> | null>(null);
+  const [spinning, setSpinning] = useState(() => !focus && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    if (!orbit || !focus) return;
+    if (centerCountry(orbit, focus.id)) {
+      setSpinning(false);
+      setStatus(`Globe centered on ${focus.country}.`);
+    } else {
+      setStatus(`${focus.country} has no outline on this globe.`);
+    }
+  }, [focus, orbit]);
 
   function zoom(factor: number) {
-    const orbit = controls.current;
     if (!orbit) return;
     orbit.autoRotate = false;
     setSpinning(false);
@@ -160,7 +190,6 @@ export default function Globe({ highlighted }: { highlighted: ReadonlySet<string
   }
 
   function turn(radians: number) {
-    const orbit = controls.current;
     if (!orbit) return;
     orbit.autoRotate = false;
     setSpinning(false);
@@ -176,13 +205,12 @@ export default function Globe({ highlighted }: { highlighted: ReadonlySet<string
           dpr={[1, 1.75]}
           frameloop="demand"
           fallback={<GlobeFallback />}
-          onCreated={() => setReady(true)}
         >
           <ambientLight intensity={1.15} />
           <directionalLight position={[3, 5, -2]} intensity={1.65} color="#fff4e2" />
           <Earth highlighted={highlighted} />
           <OrbitControls
-            ref={controls}
+            ref={setOrbit}
             autoRotate={spinning}
             autoRotateSpeed={0.65}
             onStart={() => setSpinning(false)}
@@ -193,7 +221,8 @@ export default function Globe({ highlighted }: { highlighted: ReadonlySet<string
           />
         </Canvas>
       </GlobeBoundary>
-      {ready && (
+      <p className="globe-status" role="status">{status}</p>
+      {orbit && (
         <div className="globe-tools" role="group" aria-label="Globe controls">
           <button type="button" aria-label={spinning ? "Pause globe rotation" : "Play globe rotation"} onClick={() => setSpinning((active) => !active)}>{spinning ? "Ⅱ" : "▷"}</button>
           <button type="button" aria-label="Rotate globe left" onClick={() => turn(-Math.PI / 9)}>←</button>
@@ -201,11 +230,10 @@ export default function Globe({ highlighted }: { highlighted: ReadonlySet<string
           <button type="button" aria-label="Zoom in" onClick={() => zoom(0.82)}>+</button>
           <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 0.82)}>−</button>
           <button type="button" aria-label="Reset globe view" onClick={() => {
-            const orbit = controls.current;
-            if (!orbit) return;
             orbit.autoRotate = false;
             setSpinning(false);
             orbit.reset();
+            setStatus("");
           }}>↺</button>
         </div>
       )}
