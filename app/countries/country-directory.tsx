@@ -1,15 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { calendarPath } from "../lib/calendar-path";
 
-export default function CountryDirectory({ countries, years }: {
+export default function CountryDirectory({ countries, years, defaultYear }: {
   countries: { code: string; name: string }[];
   years: number[];
+  defaultYear: number;
 }) {
   const [query, setQuery] = useState("");
-  const [year, setYear] = useState(years[0]);
+  const [year, setYear] = useState(defaultYear);
+  useEffect(() => {
+    function restoreYear() {
+      const requested = new URLSearchParams(window.location.search).get("year");
+      setYear(years.find((option) => String(option) === requested) ?? defaultYear);
+    }
+
+    restoreYear();
+    window.addEventListener("popstate", restoreYear);
+    return () => window.removeEventListener("popstate", restoreYear);
+  }, [defaultYear, years]);
+
+  function selectYear(value: string) {
+    const selected = years.find((option) => String(option) === value);
+    if (selected === undefined) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("year", value);
+    window.history.replaceState(null, "", url);
+    setYear(selected);
+  }
+
   const normalizedQuery = query.trim().toLocaleLowerCase("en");
   const matches = countries.filter(({ name, code }) =>
     name.toLocaleLowerCase("en").includes(normalizedQuery) || code.toLowerCase() === normalizedQuery
@@ -22,8 +43,8 @@ export default function CountryDirectory({ countries, years }: {
           <input type="search" value={query} placeholder="Search countries" onChange={(event) => setQuery(event.target.value)} />
         </label>
         <label>Calendar year
-          <select value={year} onChange={(event) => setYear(Number(event.target.value))}>
-            {years.map((option) => <option key={option}>{option}</option>)}
+          <select id="calendar-year" value={year} onChange={(event) => selectYear(event.target.value)}>
+            {years.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>
       </div>

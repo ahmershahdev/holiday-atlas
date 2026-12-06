@@ -1,23 +1,68 @@
 # Holiday Atlas
 
-Pick a date to see public holidays around the world on an interactive 3D globe. Country calendars cover 2025–2028, and an editorial story explains lunar observances, Friday–Saturday weekends, and exchange closures.
+Holiday Atlas maps nationwide public holidays on a satellite globe and publishes searchable yearly calendars for **249 countries and territories** from **2025 to 2028**. An editorial story explains why dates differ across lunar calendars, working weeks, and trading schedules.
 
-Holiday data comes from the [holidays](https://github.com/vacanza/holidays) library.
+![Holiday Atlas globe with countries highlighted for August 14, 2026](docs/images/globe.webp)
+
+## Explore
+
+- **Global explorer** — Pick a date to see which countries observe a holiday. Activate the globe to rotate, zoom, or reset the view.
+- **Country index** — Search by name or two-letter code and choose a year. A URL such as `/countries?year=2027` retains the year on reload.
+- **Annual calendars** — Open a country’s calendar from the index or the daily results. For example, `/countries/pk/2026` shows Pakistan’s nationwide holidays for 2026.
+
+![Country index with the 2027 calendar year selected](docs/images/country-index.webp)
 
 ## Run locally
 
-With Node.js 22 or newer:
+With Node.js 22.19 or newer:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Choose a date, step through days with the arrow buttons, or select the globe to load the interactive view. Drag or use the rotation buttons to turn it, pinch or use the zoom controls, and return to the starting view with reset. Automatic rotation can be paused and respects reduced-motion settings. Open a country name in the results to see its yearly calendar, or use the country index at `/countries`.
+Open [localhost:3000](http://localhost:3000). The checked-in snapshots and editorial chapters support local use without API keys.
 
-The results list includes the nationwide public holidays available in the dataset. Small territories without a matching outline in the Natural Earth map still appear in the list.
+## Architecture
 
-The globe uses NASA’s [Blue Marble imagery](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/) with Natural Earth country boundaries. The results use locally bundled [flag-icons](https://github.com/lipis/flag-icons).
+Next.js reads the same annual snapshots for the interactive explorer, statically generated country pages, and plain-text calendar export. The browser loads Three.js and the satellite texture when the globe is activated. Sanity can supply published story chapters, with the bundled chapters as the default.
+
+```mermaid
+flowchart LR
+    Python["Python Holidays"] --> Generate["Python snapshot generator"]
+    HolidayOps["HolidayOps API (optional)"] --> Sync["Node.js snapshot refresh"]
+    Generate --> Snapshots["Annual JSON snapshots"]
+    Sync --> Snapshots
+    Snapshots --> Explorer["Browser date explorer"]
+    Explorer --> Globe["Interactive 3D globe"]
+    Snapshots --> Calendars["Next.js country-year pages"]
+    Snapshots --> Export["Full-text export"]
+    Sanity["Sanity CMS (optional)"] --> Story["Editorial chapters"]
+    Bundled["Bundled chapters"] --> Story
+    Story --> Home["Homepage story"]
+    Story --> Export
+```
+
+### Data model
+
+This ERD describes the relationships in the JSON snapshots. Each year file maps a date to a country code and then to an array of holiday names. The country index maps each two-letter code to its numeric boundary identifier.
+
+```mermaid
+erDiagram
+    COUNTRY ||--o{ OBSERVANCE : records
+    YEAR_SNAPSHOT ||--o{ OBSERVANCE : contains
+    COUNTRY {
+        string alpha2
+        string numeric_code
+    }
+    YEAR_SNAPSHOT {
+        int year
+    }
+    OBSERVANCE {
+        date day
+        string name
+    }
+```
 
 ## Refresh the holiday data
 
@@ -34,7 +79,7 @@ To refresh a year from a deployed [HolidayOps](https://github.com/ahmershahdev/h
 
 The app ships with three editorial chapters in `app/lib/story.ts`. To edit them in Sanity, register [the chapter schema](cms/atlas-chapter.mjs) in your Studio and publish `atlasChapter` documents. Configure `ATLAS_SANITY_PROJECT` and `ATLAS_SANITY_DATASET` on the Next.js server. A private dataset also needs a read-only `ATLAS_SANITY_TOKEN`. Published chapters are sorted by order and revalidated hourly. The bundled chapters remain available if the dataset is empty or unreachable.
 
-## Production
+## Optional deployment
 
 ```sh
 npm ci
@@ -46,11 +91,20 @@ Set `ATLAS_SITE_URL` to the final public origin before building. The default is 
 
 Public pages have canonical and social preview metadata. Country pages and the index include visible breadcrumbs and Schema.org `BreadcrumbList` markup. `/llms.txt` describes the public content and `/llms-full.txt` provides the complete calendar and story text.
 
-Country pages revalidate daily. The homepage and full-text story revalidate hourly. Public holiday snapshots can be cached by browsers for five minutes. Rebuild and deploy after replacing calendar snapshots so the date explorer, yearly pages, and text exports use the same release.
+The country index and annual pages revalidate daily. The homepage and full-text export revalidate hourly. Browsers can cache public holiday snapshots for five minutes. Rebuild after replacing snapshots so every view uses the same release.
 
 For immediate story invalidation, configure a random `ATLAS_REVALIDATION_SECRET` of at least 32 characters and have Sanity send a POST to `/api/revalidate-story` with the header `Authorization: Bearer <secret>`. The next requests regenerate the homepage and full-text story. The endpoint is disabled by default.
 
-See the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security policy](SECURITY.md).
+## Sources
+
+- [Python Holidays](https://github.com/vacanza/holidays) supplies the bundled nationwide holiday data. Local and regional observances are outside this dataset.
+- [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/) supplies the satellite imagery.
+- [Natural Earth](https://www.naturalearthdata.com/) supplies the country boundaries. Territories without a matching outline still appear in the results.
+- [flag-icons](https://github.com/lipis/flag-icons) supplies the locally bundled flags.
+
+## Project documentation
+
+[GitHub Wiki](https://github.com/ahmershahdev/holiday-atlas/wiki) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 ## License
 

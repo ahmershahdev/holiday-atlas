@@ -4,6 +4,8 @@ import { countries, years } from "../lib/calendars";
 import { breadcrumbList, pageMetadata } from "../lib/seo";
 import CountryDirectory from "./country-directory";
 
+export const revalidate = 86400;
+
 export const metadata = pageMetadata(
   "Country index | Holiday Atlas",
   "Find nationwide public-holiday calendars by country, territory and year.",
@@ -11,6 +13,10 @@ export const metadata = pageMetadata(
 );
 
 export default function Countries() {
+  const currentYear = new Date().getUTCFullYear();
+  const defaultYear = years.reduce((closest, year) =>
+    Math.abs(year - currentYear) < Math.abs(closest - currentYear) ? year : closest
+  );
   return (
     <main id="main-content" className="internal-page">
       <JsonLd graph={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Country index", path: "/countries" }])]} />
@@ -21,7 +27,7 @@ export default function Countries() {
         <h1>Country index</h1>
         <p>Find public holiday calendars for countries and territories.</p>
       </header>
-      <CountryDirectory countries={countries} years={years} />
+      <CountryDirectory countries={countries} years={years} defaultYear={defaultYear} />
     </main>
   );
 }
