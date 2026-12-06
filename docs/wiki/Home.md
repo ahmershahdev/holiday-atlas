@@ -1,19 +1,26 @@
-# Holiday Atlas
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/app/icon.svg" width="88" height="88" alt="Holiday Atlas globe and calendar logo">
+</p>
+<h1 align="center">Holiday Atlas</h1>
+<p align="center">Explore nationwide public holidays on a satellite globe.</p>
+<p align="center">
+  <a href="https://github.com/ahmershahdev/holiday-atlas/wiki/Getting-started">Getting started</a>
+  ·
+  <a href="https://github.com/ahmershahdev/holiday-atlas/wiki/Architecture">Architecture and data</a>
+  ·
+  <a href="https://github.com/ahmershahdev/holiday-atlas">Source code</a>
+</p>
 
-Holiday Atlas visualizes nationwide public holidays on a satellite globe. Choose a date to see where it is observed. Select the globe to rotate it, or use the rotation, zoom, and reset controls. Each country in the results links to its calendar for the selected year.
+![Holiday Atlas explorer with Pakistan and other countries highlighted on August 14, 2026](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/globe.webp)
 
-The country index at `/countries` supports search by country name or two-letter code. Choose a year from the dropdown or use a direct URL such as `/countries?year=2027`. The annual calendar for Pakistan in 2026 is at `/countries/pk/2026`.
+## Explore by date
 
-## Install and run
+Pick a date to see where a public holiday is observed. Select the globe to activate its 3D controls. Drag or use the arrow buttons to rotate, and use the zoom and reset controls to adjust the view. The daily results link to the annual calendar for each country or territory.
 
-Use Node.js 22.19 or newer. From a checkout of [Holiday Atlas](https://github.com/ahmershahdev/holiday-atlas), run `npm ci` followed by `npm run dev`, then open [localhost:3000](http://localhost:3000).
+## Find a country calendar
 
-## Calendars and sources
+The country index covers **249 countries and territories** for **2025–2028**. Search by name or two-letter code, choose a year, and open a country’s calendar. You can share the selected year using a URL such as `/countries?year=2027`.
 
-The atlas covers 2025–2028 for 249 countries and territories. The annual JSON snapshots originate from [Python Holidays](https://github.com/vacanza/holidays) and can also be refreshed from HolidayOps. Text results include territories without a matching Natural Earth boundary. Earth imagery is from [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/).
+![Country index with search, country flags, and the 2027 calendar year selected](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/country-index.webp)
 
-## Optional hosting and maintenance
-
-Set the canonical origin with `ATLAS_SITE_URL` and run `npm run build` before starting the production server. The site provides a country index, calendar pages, a sitemap, crawler guidance, and Markdown exports for its public content.
-
-See the [project repository](https://github.com/ahmershahdev/holiday-atlas) and the [implementation pull request](https://github.com/ahmershahdev/holiday-atlas/pull/1) for setup, architecture, and production configuration. Use [private vulnerability reporting](https://github.com/ahmershahdev/holiday-atlas/security/advisories/new) for security issues.
+The globe uses [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/) satellite imagery. The holiday snapshots come from [Python Holidays](https://github.com/vacanza/holidays).
