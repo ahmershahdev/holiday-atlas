@@ -13,9 +13,20 @@ Open [localhost:3000](http://localhost:3000). The checked-in holiday snapshots a
 
 | Page | What you can do |
 | --- | --- |
-| `/` | Choose a date, explore the globe, and read the story about how calendars differ. |
+| `/?date=2026-08-14` | Open a shared date and focus the globe from a country result. |
 | `/countries` | Search by country or territory and select a calendar year. |
-| `/countries/pk/2026` | Browse Pakistan’s nationwide holidays for 2026. |
+| `/countries/pk/2026` | Browse Pakistan’s holidays for 2026 and download the annual `.ics` file. |
+| `/compare?first=us&second=gb&start=2026-12-24` | Compare two countries and see the first shared working day when rules are available. |
+| `/regional?calendar=VIC&year=2026` | Browse Victoria’s public holidays. |
+| `/markets?calendar=XLON&year=2027` | Check London Stock Exchange closures and early closes in local exchange time. |
+
+## Calendar examples
+
+![Victoria regional holidays with confirmed dates and published sources](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/regional.webp)
+
+![Mobile exchange view showing the full-closure and early-close labels](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/markets.webp)
+
+Use **Download calendar** on a country-year page, then import the `.ics` file in your calendar app. For regional and exchange schedules, use each date’s source to check a published confirmation or find the rule-based estimate.
 
 ## Optional hosting
 

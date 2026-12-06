@@ -5,19 +5,25 @@ Holiday Atlas uses Next.js for the website, TypeScript for the application, and 
 ```mermaid
 flowchart LR
     Sources["Python Holidays or HolidayOps"] --> Snapshots["Annual JSON snapshots"]
-    Snapshots --> Explorer["Date explorer and globe"]
+    Snapshots --> DateAPI["Date API"]
+    DateAPI --> Explorer["Date explorer and globe"]
     Snapshots --> Calendar["Country-year calendars"]
+    Calendar --> ICS["Annual iCalendar downloads"]
+    Snapshots --> Compare["Country comparison"]
+    HolidayOps["HolidayOps business-day API"] --> Compare
+    Supplemental["Supplemental snapshots"] --> Region["Regional and exchange calendars"]
+    Supplemental --> Export["Full-text export"]
     Snapshots --> Export["Full-text export"]
     Editorial["Bundled chapters or Sanity"] --> Story["Homepage story"]
     Editorial --> Export
 ```
 
-Each annual snapshot maps a date to country codes and then to holiday names. The country index maps those codes to geographic boundary identifiers. Results include territories without a matching outline in the globe dataset. The [README’s data model](https://github.com/ahmershahdev/holiday-atlas#data-model) shows these relationships in an ER diagram.
+Each annual snapshot maps a date to country codes and then to holiday names. The country index maps those codes to geographic boundary identifiers. Results include territories without a matching outline in the globe dataset. Regional and exchange snapshots group entries by state, territory, or market and year. The [README’s data model](https://github.com/ahmershahdev/holiday-atlas#data-model) shows these relationships in an ER diagram.
 
 ## Refreshing the data
 
-Use the Python generator to rebuild snapshots from Python Holidays. If a HolidayOps instance is available, its API can refresh an individual year. Rebuild the site after changing any snapshot. Follow the [data refresh instructions](https://github.com/ahmershahdev/holiday-atlas#refresh-the-holiday-data).
+Use the Python generators to rebuild nationwide and supplemental snapshots. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. Without the API, shared working-day calculations use bundled rules for Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. Overlapping holidays still come from the nationwide snapshots. Rebuild after refreshing data. [Data refresh instructions](https://github.com/ahmershahdev/holiday-atlas#refresh-the-holiday-data).
 
 ## Content and discovery
 
-The story runs on bundled chapters by default and can read published chapters from Sanity. Country-year pages include canonical URLs, social preview metadata, and breadcrumb and holiday structured data. The website also serves `/sitemap.xml`, `/robots.txt`, `/llms.txt`, and `/llms-full.txt`.
+The story runs on bundled chapters by default and can read published chapters from Sanity. Country-year pages include canonical URLs, social preview metadata, and breadcrumb and holiday structured data. `/sitemap.xml` lists the tools and annual pages. `/llms.txt` lists the available tools, and `/llms-full.txt` includes nationwide, regional, and exchange calendars with their status and export links.

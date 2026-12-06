@@ -79,3 +79,12 @@ test("new pages are discoverable and country directory URLs still work", async (
   assert.match(directory, /id="calendar-year"/);
   assert.match(directory, /rel="canonical" href="https?:\/\/[^"]+\/countries"/);
 });
+
+test("text exports include planning tools and the new calendar data", async () => {
+  const index = await page("/llms.txt");
+  for (const pathname of ["/compare", "/regional", "/markets"]) assert.ok(index.includes(pathname + ")"));
+  const full = await page("/llms-full.txt");
+  assert.match(full, /\/countries\/pk\/2026\/calendar\.ics/);
+  assert.match(full, /Melbourne Cup Day \(Public holiday, Confirmed\)/);
+  assert.match(full, /Early close, Confirmed/);
+});
