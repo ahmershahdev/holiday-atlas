@@ -1,0 +1,54 @@
+import { readFile, rename, rm, writeFile } from "node:fs/promises";
+import { setTimeout } from "node:timers/promises";
+
+const index = JSON.parse(await readFile(new URL("../app/holiday-index.json", import.meta.url), "utf8"));
+const year = Number(process.argv[2]);
+const origin = process.env.HOLIDAYOPS_URL;
+if (!origin || !index.years.includes(year)) {
+  throw new Error("Set HOLIDAYOPS_URL and pass a year listed in app/holiday-index.json.");
+}
+
+const headers = process.env.HOLIDAYOPS_API_KEY ? { Authorization: `Bearer ${process.env.HOLIDAYOPS_API_KEY}` } : {};
+const endpoint = new URL("/api/v1/holidays/", origin);
+const codes = Object.keys(index.countries).sort();
+const byDate = {};
+
+async function fetchCalendar(code) {
+  const url = new URL(endpoint);
+  url.search = new URLSearchParams({ country: code, year: String(year), language: "en_US" }).toString();
+  let response = await fetch(url, { headers, signal: AbortSignal.timeout(15000), redirect: "error" });
+  if (response.status === 400) {
+    url.searchParams.delete("language");
+    response = await fetch(url, { headers, signal: AbortSignal.timeout(15000), redirect: "error" });
+  }
+  if (!response.ok) throw new Error(`HolidayOps returned HTTP ${response.status} for ${code}, ${year}.`);
+
+  const data = await response.json();
+  if (data.country !== code || data.year !== year || !Array.isArray(data.holidays)) {
+    throw new Error(`Unexpected HolidayOps calendar for ${code}, ${year}.`);
+  }
+  for (const holiday of data.holidays) {
+    const { date, name } = holiday;
+    if (typeof date !== "string" || !new RegExp(`^${year}-\\d{2}-\\d{2}$`).test(date) || typeof name !== "string" || !name.trim()) {
+      throw new Error(`Invalid holiday from HolidayOps for ${code}, ${year}.`);
+    }
+    const entries = ((byDate[date] ??= {})[code] ??= []);
+    if (!entries.includes(name)) entries.push(name);
+  }
+}
+
+for (const code of codes) {
+  await fetchCalendar(code);
+  await setTimeout(300);
+}
+
+const output = new URL(`../public/holidays/${year}.json`, import.meta.url);
+const staging = new URL(`../public/holidays/${year}.${process.pid}.tmp`, import.meta.url);
+const sorted = Object.fromEntries(Object.entries(byDate).sort(([left], [right]) => left.localeCompare(right)));
+try {
+  await writeFile(staging, JSON.stringify(sorted) + "\n", { encoding: "utf8", flag: "wx" });
+  await rename(staging, output);
+} finally {
+  await rm(staging, { force: true });
+}
+console.log(`Refreshed ${year} from HolidayOps for ${codes.length} country and territory codes.`);

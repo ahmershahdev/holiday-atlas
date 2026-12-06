@@ -1,0 +1,28 @@
+import Image from "next/image";
+import Link from "next/link";
+
+function Wordmark() {
+  return (
+    <Link className="wordmark" href="/" prefetch={false}>
+      <Image className="brand-mark" src="/icon.svg" alt="" width={40} height={40} unoptimized />
+      <span>Holiday Atlas</span>
+    </Link>
+  );
+}
+
+export function SiteHeader() {
+  return <header className="masthead"><Wordmark /></header>;
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="atlas-footer">
+      <Wordmark />
+      <nav className="footer-credits" aria-label="Atlas information">
+        <Link href="/countries">Country index</Link>
+        <a href="https://github.com/vacanza/holidays">Holiday data <span aria-hidden="true">↗</span></a>
+        <a href="https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/">Earth imagery <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  );
+}
