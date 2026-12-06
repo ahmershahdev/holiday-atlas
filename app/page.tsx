@@ -1,5 +1,7 @@
 import CalendarStory from "./calendar-story";
 import HolidayExplorer from "./holiday-explorer";
+import { getHolidaysOnDate } from "./lib/calendars";
+import { todayInRange } from "./lib/dates";
 import { getStory } from "./lib/story";
 import { pageMetadata } from "./lib/seo";
 
@@ -11,10 +13,11 @@ export const metadata = pageMetadata(
 );
 
 export default async function Home() {
-  const chapters = await getStory();
+  const date = todayInRange();
+  const [chapters, holidays] = await Promise.all([getStory(), getHolidaysOnDate(date)]);
   return (
     <main id="main-content">
-      <HolidayExplorer />
+      <HolidayExplorer initialDate={date} initialHolidays={holidays} />
       <CalendarStory chapters={chapters} />
     </main>
   );

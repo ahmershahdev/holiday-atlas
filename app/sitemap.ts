@@ -6,6 +6,6 @@ import { siteUrl } from "./lib/site";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/countries", ...allCalendarParams().map(({ code, year }) => calendarPath(code, year))]
+  return ["/", "/countries", "/compare", "/regional", "/markets", ...allCalendarParams().map(({ code, year }) => calendarPath(code, year))]
     .map((path) => ({ url: new URL(path, siteUrl).href }));
 }

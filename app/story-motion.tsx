@@ -29,7 +29,7 @@ export default function StoryMotion() {
       } catch {
         return;
       }
-    }, { rootMargin: "180px 0px" });
+    });
     observer.observe(section);
     return () => {
       disposed = true;
