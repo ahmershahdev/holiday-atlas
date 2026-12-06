@@ -157,7 +157,8 @@ html { scroll-behavior: smooth; }
   font-size: .93rem;
   font-variant-numeric: tabular-nums;
 }
-.date-controls input::-webkit-calendar-picker-indicator { cursor: pointer; }
+.date-controls input::-webkit-calendar-picker-indicator,
+.planner-form input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
 
 .result-summary { min-height: 2.6em; margin-top: 12px; color: var(--muted); font-size: .84rem; }
 
@@ -386,9 +387,10 @@ html { scroll-behavior: smooth; }
   color: var(--text);
 }
 .year-tabs a { display: inline-flex; align-items: center; }
-.directory-filters select {
+.directory-filters select { min-width: 124px; }
+
+:is(.directory-filters, .planner-form) select {
   appearance: none;
-  min-width: 124px;
   padding-inline-end: 34px;
   background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
   background-position: right 15px center, right 10px center;
@@ -396,8 +398,57 @@ html { scroll-behavior: smooth; }
   background-size: 5px 5px;
   cursor: pointer;
 }
-.directory-filters select:hover { border-color: var(--scroll-thumb); }
-.directory-filters select option { background: var(--surface); color: var(--text); }
+:is(.directory-filters, .planner-form) select:hover, .planner-form input[type="date"]:hover { border-color: var(--scroll-thumb); }
+:is(.directory-filters, .planner-form) select option { background: var(--surface); color: var(--text); }
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  @media (forced-colors: none) {
+    :is(.directory-filters, .planner-form) select,
+    :is(.directory-filters, .planner-form) select::picker(select) { appearance: base-select; }
+
+    :is(.directory-filters, .planner-form) select {
+      align-items: center;
+      gap: 10px;
+      padding-inline-end: 12px;
+      background-image: none;
+    }
+
+    :is(.directory-filters, .planner-form) select:open { border-color: var(--accent); }
+    :is(.directory-filters, .planner-form) select::picker-icon { color: var(--accent); }
+    :is(.directory-filters, .planner-form) select:open::picker-icon { rotate: 180deg; }
+
+    :is(.directory-filters, .planner-form) select::picker(select) {
+      max-inline-size: calc(100vw - 24px);
+      max-block-size: min(19rem, 52dvh);
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 12px 30px rgb(16 27 55 / 16%);
+      scrollbar-color: var(--scroll-thumb) transparent;
+      scrollbar-width: thin;
+    }
+
+    :is(.directory-filters, .planner-form) select option {
+      min-height: 40px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    :is(.directory-filters, .planner-form) select option:checked { color: var(--accent); font-weight: 700; }
+    :is(.directory-filters, .planner-form) select option:checked,
+    :is(.directory-filters, .planner-form) select option:hover { background: var(--surface-hover); }
+    :is(.directory-filters, .planner-form) select option:focus-visible { outline-offset: -2px; }
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.directory-filters, .planner-form) select { appearance: auto; background-image: none; }
+}
+
 @media (max-width: 440px) {
   .directory-filters label { flex: 1 1 145px; min-width: 0; }
   .directory-filters input, .directory-filters select { width: 100%; }
@@ -472,12 +523,13 @@ html { scroll-behavior: smooth; }
 .planner-form input, .planner-form select {
   width: 100%;
   min-height: 44px;
-  padding-inline: 12px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--text);
 }
+.planner-form input { padding-inline: 12px; }
+.planner-form select { padding-inline-start: 12px; }
 .primary-action {
   min-height: 44px;
   padding-inline: 16px;
