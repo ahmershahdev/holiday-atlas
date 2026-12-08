@@ -4,9 +4,9 @@
 
 # Holiday Atlas
 
-Explore public holidays on an interactive satellite globe, compare two countries’ calendars, and check Australian regional holidays and stock exchange schedules. Holiday Atlas runs locally with bundled data and editorial content.
+Explore public holidays on a satellite globe, compare countries, and find shared working hours across countries, Australian regions, and stock exchanges. Follow calendars in your browser or subscribe through iCalendar. Holiday Atlas runs locally with bundled data and editorial content.
 
-[Quick start](#quick-start) · [Features](#features) · [Data coverage](#data-coverage) · [Development](#development) · [Optional deployment](#optional-deployment)
+[Quick start](#quick-start) · [Features](#features) · [Data coverage](#data-coverage) · [API and exports](#api-and-exports) · [Development](#development) · [Optional deployment](#optional-deployment) · [Wiki](https://github.com/ahmershahdev/holiday-atlas/wiki)
 
 ![Satellite globe centered on Pakistan with public holidays highlighted on August 14, 2026](docs/images/globe.webp)
 
@@ -63,7 +63,7 @@ Regional and exchange calendars mark dates **Confirmed** when they match a revie
 
 ### Architecture
 
-The Next.js app serves the date explorer, country calendars, comparison, and exports from bundled JSON snapshots. The browser loads Three.js and the satellite texture when the globe is activated. Sanity can supply the editorial story.
+The Next.js app serves the date explorer, calendars, planner, feeds, and text exports from the bundled data release. The browser loads Three.js and the satellite texture when the globe is activated. Sanity can supply the editorial story.
 
 ```mermaid
 flowchart LR
@@ -75,7 +75,15 @@ flowchart LR
     Nationwide --> Calendars["Country pages and iCalendar"]
     Nationwide --> Compare
     Supplemental --> Regional["Regional and market calendars"]
-    Sources["Reviewed published schedules"] --> Regional
+    Sources["Reviewed published schedules"] --> Supplemental
+    Nationwide --> Catalog["Calendar catalog and events"]
+    Supplemental --> Catalog
+    Catalog --> Planner["Working-hour planner"]
+    Catalog --> Feeds["iCalendar subscriptions"]
+    Nationwide --> Releases["Reviewed release history"]
+    Supplemental --> Releases
+    Releases --> Saved["Saved calendar updates"]
+    Releases --> Webhooks["Signed release webhooks"]
     Story["Bundled or Sanity chapters"] --> Home["Editorial story"]
 ```
 
@@ -87,7 +95,8 @@ flowchart LR
 | [`app/supplemental-calendars.json`](app/supplemental-calendars.json) | Regional and exchange snapshots keyed by calendar code and year |
 | [`app/calendar-references.json`](app/calendar-references.json) | Reviewed sources and official additions to the supplemental calendars |
 | [`data/calendar-releases.json`](data/calendar-releases.json) | Data fingerprints and published event-level change history |
-| [`scripts/`](scripts/) | Data generation, optional HolidayOps sync, and smoke tests |
+| [`scripts/`](scripts/) | Data generation, optional HolidayOps sync, release review, and tests |
+| [`docs/wiki/`](docs/wiki/) | Source pages for the GitHub wiki |
 
 ### Refresh the snapshots
 
@@ -124,13 +133,15 @@ In a second terminal, run `npm run test:smoke`. Set `ATLAS_TEST_URL` if the runn
 | `GET /countries/pk/2026/calendar.ics` | An iCalendar download for a country-year with entries. Unknown or unavailable calendars return `404`. |
 | `GET /holidays/2026.json` | The complete date-indexed snapshot for the selected year. |
 | `GET /api/v1/calendars` | Calendar IDs, supported dates, default working rules where available, and the latest release ID. |
-| `GET /api/v1/events?calendar=market%3AXNAS&start=2026-12-24&end=2026-12-25` | Calendar events and coverage for the range. Repeat `calendar` for up to 12 calendars. Add `format=csv` to download CSV. |
+| `GET /api/v1/events?calendar=market%3AXNAS&start=2026-12-24&end=2026-12-25` | Calendar events and coverage for up to 366 days. Repeat `calendar` for up to 12 calendars. Add `format=csv` to download the event rows. |
 | `GET /api/v1/changes?calendar=market%3AXNAS&since=2026-12-06` | Published additions, removals, and updates after a known release ID. The calendar filter and `since` are optional. |
 | `GET /api/v1/feeds/region%3AVIC` | Live iCalendar subscription for one calendar, with conditional HTTP requests. |
-| `GET /llms.txt` and `GET /llms-full.txt` | A plain-text site index and a full export of calendar data and editorial chapters. |
+| `GET /llms.txt` and `GET /llms-full.txt` | Generated Markdown served as plain text. The index links to the tools, API, and wiki. The full export includes coverage, calendar entries, and editorial chapters. |
 | `GET /sitemap.xml` and `GET /robots.txt` | Search discovery for the public tools and country-years with entries. |
 
 Saved calendars and read status are stored in the current browser. Open **Saved calendars** to check updates, or copy a feed URL into a calendar app that supports URL subscriptions. Each calendar app controls its refresh interval.
+
+Use the events API’s `coverage[].unavailableYears` field to identify missing years in a requested range. The [API and feed guide](https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds) includes request examples, event statuses, and feed behavior.
 
 To notify an integration after a reviewed release, set `ATLAS_WEBHOOK_URL` and `ATLAS_WEBHOOK_SECRET`, then run `npm run data:notify -- YYYY-MM-DD`. The delivery uses `POST` with an `event` and `release` in the JSON body. Verify `X-Atlas-Signature` using HMAC-SHA256 over `X-Atlas-Timestamp` followed by `.` and the raw request body. Reject stale timestamps and use `X-Atlas-Delivery` to deduplicate retries. A retry for the same release uses the same delivery ID.
 
@@ -160,7 +171,7 @@ To publish chapters from Sanity, add the [chapter schema](cms/atlas-chapter.mjs)
 - Flag icons come from [flag-icons](https://github.com/lipis/flag-icons/).
 - The logo is available as a [512 × 512 PNG](public/holiday-atlas-logo.png) and an [SVG](app/icon.svg).
 
-[Contributing](CONTRIBUTING.md) · [GitHub Wiki](https://github.com/ahmershahdev/holiday-atlas/wiki) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+[Contributing](CONTRIBUTING.md) · [GitHub Wiki](https://github.com/ahmershahdev/holiday-atlas/wiki) · [Data and release guide](https://github.com/ahmershahdev/holiday-atlas/wiki/Data-and-releases) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 ## License
 

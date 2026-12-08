@@ -1,12 +1,14 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/app/icon.svg" width="88" height="88" alt="Holiday Atlas globe and calendar logo">
+  <img src="https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/public/holiday-atlas-logo.png" width="88" height="88" alt="Holiday Atlas globe and calendar logo">
 </p>
 <h1 align="center">Holiday Atlas</h1>
-<p align="center">Explore public holidays on a satellite globe, compare calendars, and check exchange schedules.</p>
+<p align="center">Explore public holidays, find shared working hours, and follow calendars.</p>
 <p align="center">
   <a href="https://github.com/ahmershahdev/holiday-atlas/wiki/Getting-started">Getting started</a>
   ·
   <a href="https://github.com/ahmershahdev/holiday-atlas/wiki/Architecture">Architecture and data</a>
+  ·
+  <a href="https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds">API and feeds</a>
   ·
   <a href="https://github.com/ahmershahdev/holiday-atlas">Source code</a>
 </p>
@@ -30,5 +32,15 @@ Choose two countries and a start date to see overlapping holidays in the followi
 ![US and UK holiday comparison with shared holiday rows](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/comparison.webp)
 
 The regional calendars cover eight Australian states and territories. The exchange calendars cover NYSE, Nasdaq, and the London Stock Exchange. Full closures and early closes have separate labels, and each schedule shows whether dates are confirmed or estimated. [See calendar examples](https://github.com/ahmershahdev/holiday-atlas/wiki/Getting-started#calendar-examples).
+
+## Plan working hours and follow calendars
+
+Use the working-hour planner to check shared hours across up to eight calendars. Enter each calendar’s local hours and weekend rules. The results use UTC and account for holiday closures and known exchange early closes.
+
+Follow calendars in the browser to see unread changes by release. Use a subscription link to follow a calendar in an iCalendar-compatible app. [Planner and saved calendar guide](https://github.com/ahmershahdev/holiday-atlas/wiki/Getting-started#plan-and-follow-calendars) · [API and feeds](https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds)
+
+## Review data coverage
+
+The project records which events changed in each reviewed release. Use the coverage guide to interpret missing data, trace sources, or propose a snapshot refresh. [Data and releases](https://github.com/ahmershahdev/holiday-atlas/wiki/Data-and-releases)
 
 The globe uses [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/) satellite imagery. The holiday snapshots come from [Python Holidays](https://github.com/vacanza/holidays).

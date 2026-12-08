@@ -109,7 +109,10 @@ test("country-years with unavailable data stay readable without publishing an em
 
 test("new pages are discoverable and country directory URLs still work", async () => {
   const sitemap = await page("/sitemap.xml");
-  for (const pathname of ["/compare", "/regional", "/markets", "/countries/pk/2026"]) assert.ok(sitemap.includes(`${pathname}</loc>`));
+  for (const pathname of ["/compare", "/planner", "/saved", "/regional", "/markets", "/countries/pk/2026"]) assert.ok(sitemap.includes(`${pathname}</loc>`));
+  const sitemapOrigin = /<loc>(https?:\/\/[^/]+)\/<\/loc>/.exec(sitemap)?.[1];
+  assert.ok(sitemapOrigin);
+  assert.ok((await page("/robots.txt")).includes(`Sitemap: ${sitemapOrigin}/sitemap.xml`));
   assert.ok(sitemap.includes("/countries/lk/2027</loc>"));
   assert.ok(!sitemap.includes("/countries/lk/2028</loc>"));
   const directory = await page("/countries?year=2027");
@@ -119,8 +122,22 @@ test("new pages are discoverable and country directory URLs still work", async (
 
 test("text exports include planning tools and the new calendar data", async () => {
   const index = await page("/llms.txt");
-  for (const pathname of ["/compare", "/regional", "/markets"]) assert.ok(index.includes(pathname + ")"));
+  for (const pathname of ["/compare", "/planner", "/saved", "/regional", "/markets", "/api/v1/calendars", "/api/v1/changes", "/api/v1/feeds/region%3AVIC"]) assert.ok(index.includes(pathname + ")"));
+  assert.match(index, /^# Holiday Atlas\n\n> Holiday Atlas/);
+  assert.match(index, /\/wiki\/API-and-feeds/);
   const full = await page("/llms-full.txt");
+  const catalog = await (await request("/api/v1/calendars")).json();
+  for (const text of [index, full]) {
+    assert.ok(text.includes(`Current calendar data release is ${catalog.release}.`));
+    assert.ok(text.includes(`${catalog.firstDate} through ${catalog.lastDate}`));
+  }
+  assert.match(full, /\/planner\)/);
+  assert.match(full, /\/saved\)/);
+  assert.match(full, /\/api\/v1\/events\?calendar=market%3AXNAS/);
+  assert.match(full, /\/api\/v1\/feeds\/region%3AVIC/);
+  const snapshot2028 = await (await request("/holidays/2028.json")).json();
+  const covered = new Set(Object.values(snapshot2028).flatMap((dates) => Object.keys(dates)));
+  assert.ok(full.includes(`2028 — ${covered.size} countries and territories with entries`));
   assert.match(full, /\/countries\/pk\/2026\/calendar\.ics/);
   assert.match(full, /\/countries\/lk\/2028\n\nNationwide public holiday data is unavailable for this year\./);
   assert.doesNotMatch(full, /\/countries\/lk\/2028\/calendar\.ics/);

@@ -11,7 +11,14 @@ flowchart LR
     Calendar --> ICS["Annual iCalendar downloads"]
     Snapshots --> Compare["Country comparison"]
     HolidayOps["HolidayOps business-day API"] --> Compare
-    Supplemental["Supplemental snapshots"] --> Region["Regional and exchange calendars"]
+    Supplemental["Supplemental snapshots and reviewed sources"] --> Region["Regional and exchange calendars"]
+    Snapshots --> Catalog["Calendar catalog and events API"]
+    Supplemental --> Catalog
+    Catalog --> Planner["Working-hour planner"]
+    Catalog --> Feeds["iCalendar subscriptions"]
+    Snapshots --> Releases["Reviewed release history"]
+    Supplemental --> Releases
+    Releases --> Updates["Saved calendar updates and webhooks"]
     Supplemental --> Export["Full-text export"]
     Snapshots --> Export["Full-text export"]
     Editorial["Bundled chapters or Sanity"] --> Story["Homepage story"]
@@ -24,8 +31,8 @@ The reviewed release history records changed events and their sources. The versi
 
 ## Refreshing the data
 
-Use the Python generators to rebuild nationwide and supplemental snapshots. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. Without the API, shared working-day calculations use bundled rules for Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. Overlapping holidays still come from the nationwide snapshots. Rebuild after refreshing data. [Data refresh instructions](https://github.com/ahmershahdev/holiday-atlas#refresh-the-snapshots).
+Python generators build nationwide and supplemental snapshots for review. GitHub Actions checks candidates and coverage before publication. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. The comparison uses bundled rules for Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States when appropriate. [Data and releases](https://github.com/ahmershahdev/holiday-atlas/wiki/Data-and-releases)
 
 ## Content and discovery
 
-The story runs on bundled chapters by default and can read published chapters from Sanity. Country-year pages include canonical URLs, social preview metadata, and breadcrumb and holiday structured data. `/sitemap.xml` lists the tools and annual pages with holiday entries. `/llms.txt` lists the available tools. `/llms-full.txt` includes nationwide, regional, and exchange calendars with their data status and export links where available.
+The story runs on bundled chapters by default and can read published chapters from Sanity. Country-year pages include canonical URLs, social preview metadata, and breadcrumb and holiday structured data. `/robots.txt` points to the sitemap. `/sitemap.xml` lists the tools and annual pages with entries. `/llms.txt` links to the tools, API, and wiki. `/llms-full.txt` adds release and coverage information, editorial chapters, and calendar entries with their export links and sources. `ATLAS_SITE_URL` defines the origin for absolute site links.

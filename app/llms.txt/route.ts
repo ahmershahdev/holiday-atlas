@@ -1,4 +1,7 @@
 import { years } from "../lib/calendars";
+import { latestCalendarRelease } from "../lib/calendar-releases";
+import { firstDate, lastDate } from "../lib/dates";
+import { apiResources, documentationResources, publicTools, resourceLinks } from "../lib/public-discovery";
 import { siteUrl } from "../lib/site";
 
 export const dynamic = "force-static";
@@ -8,24 +11,26 @@ export function GET() {
   return new Response([
     "# Holiday Atlas",
     "",
-    `> An interactive globe, public holidays, and exchange calendars covering ${years[0]}–${years.at(-1)}.`,
+    "> Holiday Atlas maps public holidays, regional observances, and exchange closures. It provides a shared working-hour planner, iCalendar feeds, and a versioned calendar API.",
+    "",
+    `The bundled date range is ${firstDate} through ${lastDate}. Current calendar data release is ${latestCalendarRelease.id}. Coverage varies by calendar and year.`,
     "",
     "## Explore",
     "",
-    `- [Holiday Atlas](${url("/")}): Share a date, focus the globe on a holiday result, and read why calendars differ.`,
-    `- [Country index](${url("/countries")}): Browse yearly calendars and download iCalendar files for years with holiday data.`,
-    `- [Country comparison](${url("/compare")}): Show overlapping holidays and the first shared working day where available.`,
-    `- [Working-hour planner](${url("/planner")}): Find shared UTC working hours across countries, regions, and exchanges.`,
-    `- [Saved calendars](${url("/saved")}): Follow calendars, find subscription links, and see published changes.`,
-    `- [Australian regional holidays](${url("/regional")}): Browse statewide and territory-wide holidays.`,
-    `- [Exchange calendars](${url("/markets")}): Browse full closures and early closes for NYSE, Nasdaq, and the London Stock Exchange.`,
-    `- [Sitemap](${url("/sitemap.xml")}): Find the published tools and country-year pages.`,
+    ...resourceLinks(publicTools),
+    "",
+    "## API and feeds",
+    "",
+    ...resourceLinks(apiResources),
+    "",
+    "## Documentation",
+    "",
+    ...resourceLinks(documentationResources),
     "",
     "## Optional",
     "",
-    `- [Full text](${url("/llms-full.txt")}): Calendar story and all published holiday entries in Markdown.`,
-    `- [Calendar API catalog](${url("/api/v1/calendars")}): Known calendar IDs and supported dates.`,
-    `- [Change history](${url("/api/v1/changes")}): Published calendar data releases.`,
+    `- [Full text](${url("/llms-full.txt")}): Reference guide, editorial chapters, and the bundled calendar entries in Markdown.`,
+    `- [Sitemap](${url("/sitemap.xml")}): Public tools and annual pages with entries.`,
     ...years.map((year) => `- [${year} data](${url(`/holidays/${year}.json`)}): Date-indexed nationwide holiday snapshot.`),
     "",
   ].join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

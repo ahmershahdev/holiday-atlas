@@ -30,6 +30,14 @@ Open [localhost:3000](http://localhost:3000). The checked-in holiday snapshots a
 
 Use **Download calendar** on a country-year page with holiday data, then import the `.ics` file in your calendar app. For regional and exchange schedules, use each date’s source to check a published confirmation or find the rule-based estimate.
 
+## Plan and follow calendars
+
+1. Open `/planner` and choose up to eight calendars for a window of up to 30 days.
+2. Check each calendar’s local time zone, work hours, and weekends. Select **Find shared hours** to see the results in UTC.
+3. Open `/saved`, choose a calendar, and select **Follow calendar**. Use **Copy subscription link** to follow it in your calendar client. Return to **Calendar updates** to see reviewed changes and mark them as read.
+
+Saved calendars and read status stay in the browser where they were set up. The subscription client controls how frequently it refreshes a feed. [API and feeds](https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds)
+
 ## Optional hosting
 
 Set `ATLAS_SITE_URL` to the public origin, then run `npm run build` and `npm start`. See the [deployment notes in the README](https://github.com/ahmershahdev/holiday-atlas#optional-deployment) for cache and CMS settings.
