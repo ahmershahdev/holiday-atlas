@@ -17,7 +17,17 @@ if (!origin || !index.years.includes(year)) {
 const headers = process.env.HOLIDAYOPS_API_KEY ? { Authorization: `Bearer ${process.env.HOLIDAYOPS_API_KEY}` } : {};
 const endpoint = new URL("/api/v1/holidays/", origin);
 const codes = Object.keys(index.countries).sort();
+const partial = codes.filter((code) => index.partialYears?.[code]?.includes(year));
 const byDate = {};
+
+if (partial.length) {
+  const existing = JSON.parse(await readFile(resolve(root, `public/holidays/${year}.json`), "utf8"));
+  for (const [date, calendars] of Object.entries(existing)) {
+    for (const code of partial) {
+      if (calendars[code]) (byDate[date] ??= {})[code] = calendars[code];
+    }
+  }
+}
 
 async function fetchCalendar(code) {
   const url = new URL(endpoint);
@@ -44,6 +54,7 @@ async function fetchCalendar(code) {
 }
 
 for (const code of codes) {
+  if (partial.includes(code)) continue;
   await fetchCalendar(code);
   await setTimeout(300);
 }
@@ -57,4 +68,4 @@ try {
 } finally {
   await rm(staging, { force: true });
 }
-console.log(`Refreshed ${year} from HolidayOps for ${codes.length} country and territory codes.`);
+console.log(`Refreshed ${year} from HolidayOps for ${codes.length - partial.length} country and territory codes. Preserved ${partial.length} reviewed partial calendars.`);

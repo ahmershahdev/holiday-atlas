@@ -1,16 +1,18 @@
 # Data and releases
 
-Holiday Atlas bundles data for 2025 through 2028. The country index lists 249 countries and territories. The snapshots contain nationwide holiday entries for 245 countries and territories in each of 2025, 2026, and 2027, and for 244 in 2028. Check the annual page or the API’s coverage fields when planning around an unavailable year. [API and feeds](https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds)
+Holiday Atlas bundles data for 2025 through 2030. The snapshots contain nationwide holiday entries for 245 of 249 listed countries and territories in each year. Sri Lanka’s 2028–2030 entries cover five estimated fixed dates based on the published 2027 calendar. The annual page and the events API identify partial or unavailable years. Bouvet Island, Heard Island and McDonald Islands, the British Indian Ocean Territory, and Ukraine have no bundled calendar. [Coverage references](https://github.com/ahmershahdev/holiday-atlas/blob/main/app/nationwide-references.json) · [API and feeds](https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds)
 
 ## Sources and status
 
 | Calendar | Bundled scope | How to interpret it |
 | --- | --- | --- |
-| Nationwide | Public holidays from annual snapshots | Dates come from the bundled data. The directory and annual pages flag unavailable years. |
+| Nationwide | Public holidays from annual snapshots | The directory and annual pages flag missing and partial coverage. Partial dates carry an estimate and source. |
 | Australian regional | Full-day holidays for all eight states and territories | Confirmed dates match a reviewed published source. Estimated dates come from calendar rules. |
 | Exchanges | NYSE, Nasdaq, and London Stock Exchange | Full closures and early closes are distinct events. Early-close times are shown in the exchange’s local time where available. |
 
-Regional and exchange entries link to their source. Dates from rule-based estimates can change when an authority publishes a new schedule. The planner flags affected overlaps as unavailable when holiday data or required early-close times are missing. [Python Holidays](https://github.com/vacanza/holidays)
+Regional and exchange entries link to their source. Dates from rule-based estimates can change when an authority publishes a new schedule. The planner flags affected overlaps as unavailable for partial or missing holiday data and missing early-close times. [Python Holidays](https://github.com/vacanza/holidays)
+
+The weekly refresh retains published years and targets four years beyond the current UTC year, up to 2099. It uploads candidate artifacts for review. The app adds a year after the corresponding data release is merged and the app rebuilds.
 
 ## Review a snapshot update
 

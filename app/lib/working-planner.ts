@@ -52,8 +52,13 @@ export async function planWorkingWindows(selections: PlanCalendar[], start: stri
         continue;
       }
       const window = { opens, closes };
-      if (date < firstDate || date > lastDate || data.unavailableYears.includes(Number(date.slice(0, 4)))) {
+      const year = Number(date.slice(0, 4));
+      if (date < firstDate || date > lastDate || data.unavailableYears.includes(year)) {
         localDays.set(date, { window, unavailable: true, note: "Holiday data unavailable." });
+        continue;
+      }
+      if (data.partialYears.includes(year)) {
+        localDays.set(date, { window, unavailable: true, note: "Holiday coverage is partial." });
         continue;
       }
       const events = data.events.filter((event) => event.date === date);

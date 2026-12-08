@@ -1,0 +1,30 @@
+{
+  "BV": {
+    "source": "https://npolar.no/en/themes/bouvetoya/",
+    "note": "The atlas has no civilian holiday calendar for Bouvet Island. The Norwegian Polar Institute documents the island and its research activity."
+  },
+  "HM": {
+    "source": "https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/",
+    "note": "The atlas has no civilian holiday calendar for Heard Island and McDonald Islands. The Australian Antarctic Program documents the islands and visiting expeditions."
+  },
+  "IO": {
+    "source": "https://www.gov.uk/government/publications/british-indian-ocean-territory-knowledge-base-profile/british-indian-ocean-territory-knowledge-base-profile",
+    "note": "The atlas has no published territory-wide civilian holiday schedule for the British Indian Ocean Territory. Individual facilities can follow their own schedules."
+  },
+  "LK": {
+    "source": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2027/2027_E_1793874668.pdf",
+    "note": "This calendar contains recurring fixed dates based on Sri Lanka’s published 2027 calendar. Consult the official calendar for the selected year for Poya days, other movable holidays, and changes.",
+    "fromYear": 2028,
+    "fallback": {
+      "02-04": "Independence Day",
+      "04-13": "Day Prior to Sinhala and Tamil New Year Day",
+      "04-14": "Sinhala and Tamil New Year Day",
+      "05-01": "May Day",
+      "12-25": "Christmas Day"
+    }
+  },
+  "UA": {
+    "source": "https://zakon.rada.gov.ua/laws/show/2136-20#Text",
+    "note": "Ukraine’s regular public-holiday days off are suspended during periods of martial law. Check current rules before planning around a holiday or a day off."
+  }
+}

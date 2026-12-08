@@ -18,7 +18,7 @@ curl 'http://localhost:3000/api/v1/events?calendar=market%3AXNAS&start=2026-12-2
 
 The example returns the Nasdaq early close on December 24 and full closure on December 25. `closeTime` is in the exchange’s local time when present. An event kind is `holiday`, `closed`, or `early`. Status is `bundled` for nationwide entries or `confirmed` or `estimated` for regional and exchange entries. Each event links to its source.
 
-Read `coverage[].unavailableYears` to detect missing data in the queried range. Add `format=csv` to download event rows. Use JSON when you also need coverage, date bounds, or the release ID. Invalid dates, unknown calendar IDs, and unsupported query options return HTTP `400`.
+Read `coverage[].unavailableYears` and the optional `coverage[].partialYears` to detect gaps in the queried range. Nationwide entries in a partial year use `estimated` status and link to the source used for the projection. `GET /api/v1/calendars` exposes country weekend defaults as `weekend`, using `0` for Sunday through `6` for Saturday. Add `format=csv` to download event rows. Use JSON when you also need coverage, date bounds, or the release ID. Invalid dates, unknown calendar IDs, and unsupported query options return HTTP `400`.
 
 ## Subscribe or download
 

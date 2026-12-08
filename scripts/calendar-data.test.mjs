@@ -9,6 +9,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 import { compareData, loadCalendarData, readJson, releasePath } from "./calendar-data.mjs";
+import { refreshThrough } from "./calendar-horizon.mjs";
 
 const run = promisify(execFile);
 
@@ -17,7 +18,7 @@ test("candidate diff tracks changed names and catches lost country-year coverage
   const candidate = join(workspace, ".cache", "calendar-candidate");
   context.after(() => rm(workspace, { recursive: true, force: true }));
   await mkdir(join(workspace, "app"), { recursive: true });
-  for (const file of ["holiday-index.json", "supplemental-calendars.json", "calendar-references.json"]) {
+  for (const file of ["holiday-index.json", "supplemental-calendars.json", "calendar-references.json", "nationwide-references.json"]) {
     await cp(join("app", file), join(workspace, "app", file));
   }
   await cp("data", join(workspace, "data"), { recursive: true });
@@ -47,8 +48,9 @@ test("webhook delivers the release with a verifiable signature and stable delive
   const secret = "fixture-only-key-with-more-than-32-bytes";
   const deliveries = [];
   const server = createServer(async (request, response) => {
-    let body = "";
-    for await (const chunk of request) body += chunk;
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const body = Buffer.concat(chunks).toString("utf8");
     deliveries.push({ headers: request.headers, body });
     response.writeHead(204).end();
   }).listen(0, "127.0.0.1");
@@ -68,4 +70,11 @@ test("webhook delivers the release with a verifiable signature and stable delive
     assert.equal(headers["x-atlas-delivery"], `${release.id}-${release.digest}`);
     assert.deepEqual(JSON.parse(body), { event: "calendar.release", release });
   }
+});
+
+test("refresh advances the UTC horizon without dropping published years", () => {
+  assert.equal(refreshThrough([2025, 2030], new Date("2026-12-31T23:59:59Z")), 2030);
+  assert.equal(refreshThrough([2025, 2030], new Date("2027-01-01T00:00:00Z")), 2031);
+  assert.equal(refreshThrough([2025, 2035], new Date("2027-01-01T00:00:00Z")), 2035);
+  assert.equal(refreshThrough([2025, 2099], new Date("2098-01-01T00:00:00Z")), 2099);
 });

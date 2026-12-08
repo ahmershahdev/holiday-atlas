@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import index from "./holiday-index.json";
 import { calendarPath } from "./lib/calendar-path";
 import { addDays, firstDate, isAtlasDate, lastDate, todayInRange } from "./lib/dates";
+import { isPartialCountryYear } from "./lib/nationwide-coverage";
 
 const Globe = dynamic(() => import("./globe"), {
   ssr: false,
@@ -174,6 +175,7 @@ export default function HolidayExplorer({ initialDate, initialHolidays }: {
                   <div>
                     <h3><a href={calendarPath(code, year)}>{country}</a></h3>
                     {names.map((name) => <p key={name}>{name}</p>)}
+                    {isPartialCountryYear(code, Number(year)) && <p>Estimated dates from a partial calendar</p>}
                   </div>
                   <button className="focus-country" type="button" aria-label={`Show ${country} on the globe`} onClick={() => focusCountry(code, country)}>⌖</button>
                 </li>

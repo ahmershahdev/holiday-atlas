@@ -25,6 +25,7 @@ def main():
     if not 1900 <= args.first_year <= args.last_year <= 2099:
         parser.error("Provide an ascending year range between 1900 and 2099.")
 
+    source = Path(__file__).resolve().parents[1]
     root = args.root.resolve()
     output = root / "public" / "holidays"
     output.mkdir(parents=True, exist_ok=True)
@@ -36,17 +37,28 @@ def main():
         for country in pycountry.countries
         if country.alpha_2 in supported
     }
+    reference_file = Path("app/nationwide-references.json")
+    references = json.loads((source / reference_file).read_text(encoding="utf-8"))
+    partial_years = defaultdict(list)
 
     for year in years:
         dates = defaultdict(dict)
         for code in countries:
             calendar = holidays.country_holidays(code, years=year, language="en_US")
-            for date in calendar:
-                if date.year == year:
-                    dates[date.isoformat()][code] = calendar.get_list(date)
+            days = [date for date in calendar if date.year == year]
+            for date in days:
+                dates[date.isoformat()][code] = calendar.get_list(date)
+            reference = references.get(code, {})
+            fallback = reference.get("fallback")
+            if not days and fallback and year >= reference["fromYear"]:
+                partial_years[code].append(year)
+                for day, name in fallback.items():
+                    dates[f"{year}-{day}"][code] = [name]
         write_json(output / f"{year}.json", dates)
 
-    write_json(root / "app" / "holiday-index.json", {"years": years, "countries": countries})
+    write_json(root / "app" / "holiday-index.json", {"years": years, "countries": countries, "partialYears": partial_years})
+    if root != source:
+        write_json(root / reference_file, references)
     print(f"Generated {len(years)} years of public holidays across {len(countries)} countries and territories.")
 
 

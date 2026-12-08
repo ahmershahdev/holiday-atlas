@@ -1,6 +1,7 @@
 import { getAvailableCountryCodes, getHolidaysOnDate } from "./calendars";
-import { countryRules } from "./country-working-rules";
+import { countryWeekend } from "./country-working-rules";
 import { addDays, lastDate } from "./dates";
+import { isPartialCountryYear } from "./nationwide-coverage";
 
 type ComparedDay = { date: string; first: string[]; second: string[] };
 
@@ -34,29 +35,34 @@ export async function compareCalendars(first: string, second: string, start: str
     const years = coverage.filter(({ codes }) => !codes.has(code)).map(({ year }) => year);
     return years.length ? [{ code, years }] : [];
   });
+  const partial = [first, second].flatMap((code) => {
+    const years = selectedYears.filter((year) => isPartialCountryYear(code, year));
+    return years.length ? [{ code, years }] : [];
+  });
   const days = await Promise.all(dates.map(async (date): Promise<ComparedDay> => {
     const holidays = await getHolidaysOnDate(date);
     return { date, first: holidays[first] ?? [], second: holidays[second] ?? [] };
   }));
   const holidays = days.filter((day) => day.first.length || day.second.length);
+  const result = { holidays, end, unavailable, partial };
   const origin = process.env.HOLIDAYOPS_URL;
 
   if (origin) {
     try {
       const [left, right] = await Promise.all([workingDays(origin, first, days), workingDays(origin, second, days)]);
-      return { holidays, end, unavailable, shared: days.find((_, index) => left[index] && right[index])?.date, source: "HolidayOps" };
+      return { ...result, shared: days.find((_, index) => left[index] && right[index])?.date, source: "HolidayOps" };
     } catch {
-      // Use only bundled weekend rules for supported countries if the service is unavailable.
+      // Fall back to bundled holidays and weekend defaults.
     }
   }
 
-  if (unavailable.length) return { holidays, end, unavailable, shared: undefined, source: undefined };
+  if (unavailable.length || partial.length) return { ...result, shared: undefined, source: undefined };
 
-  const leftWeekend = countryRules[first]?.weekend;
-  const rightWeekend = countryRules[second]?.weekend;
-  const shared = leftWeekend && rightWeekend ? days.find((day) => {
+  const leftWeekend = countryWeekend(first);
+  const rightWeekend = countryWeekend(second);
+  const shared = days.find((day) => {
     const weekday = new Date(day.date + "T00:00:00Z").getUTCDay();
     return !day.first.length && !day.second.length && !leftWeekend.includes(weekday) && !rightWeekend.includes(weekday);
-  })?.date : undefined;
-  return { holidays, end, unavailable, shared, source: leftWeekend && rightWeekend ? "Bundled nationwide calendars" : undefined };
+  })?.date;
+  return { ...result, shared, source: "estimate" };
 }

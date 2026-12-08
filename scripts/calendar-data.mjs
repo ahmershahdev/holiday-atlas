@@ -25,7 +25,7 @@ function validSource(value) {
 const compareText = (left, right) => (left < right ? -1 : Number(left > right));
 
 export async function loadCalendarData(root) {
-  const [{ years, countries }, supplemental, references] = await Promise.all([
+  const [{ years, countries, partialYears = {} }, supplemental, references] = await Promise.all([
     readJson(root, "app/holiday-index.json"),
     readJson(root, "app/supplemental-calendars.json"),
     readJson(root, "app/calendar-references.json"),
@@ -33,6 +33,12 @@ export async function loadCalendarData(root) {
   assert.ok(Array.isArray(years) && years.length && years.every((year, i) => Number.isInteger(year) && year >= 1900 && year <= 2099 && (!i || year === years[i - 1] + 1)), "Expected consecutive supported years");
   const directory = Object.entries(countries).sort(([left], [right]) => compareText(left, right));
   assert.ok(directory.length && directory.every(([code, number]) => /^[A-Z]{2}$/.test(code) && /^\d{3}$/.test(number)), "Invalid country index");
+  const nationwide = Object.keys(partialYears).length ? await readJson(root, "app/nationwide-references.json") : {};
+  for (const [code, partial] of Object.entries(partialYears)) {
+    const reference = nationwide[code];
+    assert.ok(Object.hasOwn(countries, code) && reference?.fallback && Number.isInteger(reference.fromYear) && validSource(reference.source), `Invalid partial calendar source for ${code}`);
+    assert.ok(Array.isArray(partial) && partial.length && new Set(partial).size === partial.length && partial.every((year) => year >= reference.fromYear && years.includes(year)), `Invalid partial years for ${code}`);
+  }
 
   const records = new Map();
   const coverage = new Set();
@@ -47,11 +53,19 @@ export async function loadCalendarData(root) {
 
   for (const year of years) {
     const snapshot = await readJson(root, `public/holidays/${year}.json`);
+    for (const [code, partial] of Object.entries(partialYears)) {
+      if (!partial.includes(year)) continue;
+      for (const [day, name] of Object.entries(nationwide[code].fallback)) {
+        assert.ok(snapshot[`${year}-${day}`]?.[code]?.includes(name), `Missing reviewed fallback event for ${code} on ${year}-${day}`);
+      }
+    }
     for (const [date, observances] of Object.entries(snapshot)) {
       assert.ok(validDay(date, year), `Invalid snapshot date ${date}`);
       for (const [code, names] of Object.entries(observances)) {
         assert.ok(Object.hasOwn(countries, code) && Array.isArray(names) && names.length && names.every(validLabel), `Invalid holiday data for ${code} on ${date}`);
-        for (const name of names) add(`country:${code}`, date, "holiday", { name, status: "bundled", source: holidaySource });
+        const reference = partialYears[code]?.includes(year) ? nationwide[code] : undefined;
+        if (reference) assert.deepEqual(names, [reference.fallback[date.slice(5)]], `Unexpected partial event for ${code} on ${date}`);
+        for (const name of names) add(`country:${code}`, date, "holiday", { name, status: reference ? "estimated" : "bundled", source: reference?.source ?? holidaySource });
       }
     }
   }

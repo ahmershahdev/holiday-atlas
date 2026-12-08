@@ -44,3 +44,5 @@ jobs:
           trap 'kill "$atlas_pid" 2>/dev/null || true; cat "$RUNNER_TEMP/atlas.log"' EXIT
           curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/robots.txt > /dev/null
           npm run test:smoke
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:browser

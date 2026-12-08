@@ -31,7 +31,7 @@ The reviewed release history records changed events and their sources. The versi
 
 ## Refreshing the data
 
-Python generators build nationwide and supplemental snapshots for review. GitHub Actions checks candidates and coverage before publication. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. The comparison uses bundled rules for Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States when appropriate. [Data and releases](https://github.com/ahmershahdev/holiday-atlas/wiki/Data-and-releases)
+Python generators build nationwide and supplemental snapshots for review. GitHub Actions checks candidates and coverage before publication, then runs browser tests against the production build. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. The bundled comparison estimates working days using national holiday entries and default weekends based on Unicode CLDR. [Data and releases](https://github.com/ahmershahdev/holiday-atlas/wiki/Data-and-releases)
 
 ## Content and discovery
 

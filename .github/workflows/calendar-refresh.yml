@@ -12,6 +12,7 @@ on:
       - 'scripts/*calendar*.mjs'
       - 'scripts/requirements.txt'
       - 'app/calendar-references.json'
+      - 'app/nationwide-references.json'
       - 'app/lib/supplemental-data.mjs'
       - 'app/supplemental-calendars.json'
       - 'app/holiday-index.json'
@@ -51,7 +52,7 @@ jobs:
       - name: Regenerate and review
         run: |
           atlas_candidate='.cache/calendar-candidate'
-          read -r atlas_first atlas_last < <(node -p 'const years = require("./app/holiday-index.json").years; [years[0], years.at(-1)].join(" ")')
+          read -r atlas_first atlas_last < <(node scripts/calendar-horizon.mjs)
           python scripts/generate-holidays.py "$atlas_first" "$atlas_last" --root "$atlas_candidate"
           python scripts/generate-supplemental.py --root "$atlas_candidate"
           cp app/calendar-references.json "$atlas_candidate/app/"
