@@ -10,6 +10,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const available = await getAvailableCountryCodes(year);
     return countries.filter(({ code }) => available.has(code)).map(({ code }) => calendarPath(code, year));
   }));
-  return ["/", "/countries", "/compare", "/regional", "/markets", ...annualPages.flat()]
+  return ["/", "/countries", "/compare", "/planner", "/saved", "/regional", "/markets", ...annualPages.flat()]
     .map((path) => ({ url: new URL(path, siteUrl).href }));
 }

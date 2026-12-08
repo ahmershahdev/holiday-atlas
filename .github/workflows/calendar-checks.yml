@@ -17,12 +17,24 @@ jobs:
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 22.19.0
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run data:check --if-present
+      - run: npm run test:data --if-present
+      - name: Verify the release history against the PR base
+        if: github.event_name == 'pull_request'
+        env:
+          ATLAS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git cat-file -e "$ATLAS_BASE_SHA:data/calendar-releases.json" 2>/dev/null; then
+            git worktree add --detach "$RUNNER_TEMP/calendar-base" "$ATLAS_BASE_SHA"
+            npm run data:check -- --baseline "$RUNNER_TEMP/calendar-base"
+          fi
       - run: npm run build
       - name: Test the production server
         run: |

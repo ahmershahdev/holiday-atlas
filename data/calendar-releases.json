@@ -1,0 +1,4531 @@
+[
+  {
+    "id": "2026-12-06",
+    "digest": "ed3583be7133e7c720e9781b40f4c2ca02d76571baaf2f9877e03dc2021faeb3",
+    "publishedAt": "2026-12-06T16:54:39.000Z",
+    "changes": []
+  },
+  {
+    "id": "2026-12-08",
+    "digest": "4d76ba6b2f0089b29574246ef2304ca61d0c040afd3b09125ed69cf2a44de0ff",
+    "publishedAt": "2026-12-08T13:02:14.000Z",
+    "changes": [
+      {
+        "calendar": "market:XLON",
+        "date": "2025-01-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-04-18",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-04-21",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-05-05",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "May Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "May Day",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-05-26",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Spring Bank Holiday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Spring Bank Holiday",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-08-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Late Summer Bank Holiday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Late Summer Bank Holiday",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-12-24",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Christmas Eve (markets close at 12:30pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Eve (markets close at 12:30pm)",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-12-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-12-26",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2025-12-31",
+        "kind": "early",
+        "before": [
+          {
+            "name": "New Year's Eve (markets close at 12:30pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Eve (markets close at 12:30pm)",
+            "status": "confirmed",
+            "source": "https://docs.londonstockexchange.com/sites/default/files/documents/lse-turquoise-calendar-2025.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2026-01-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/turquoise/turquoise-trading-calendar/turquoise-trading-calendar-2026.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2026-04-03",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/turquoise/turquoise-trading-calendar/turquoise-trading-calendar-2026.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2026-04-06",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/turquoise/turquoise-trading-calendar/turquoise-trading-calendar-2026.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2026-05-04",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "May Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "May Day",
+            "status": "confirmed",
+            "source": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/turquoise/turquoise-trading-calendar/turquoise-trading-calendar-2026.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2026-05-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Spring Bank Holiday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Spring Bank Holiday",
+            "status": "confirmed",
+            "source": "https://www.londonstockexchange.com/content/dam/lse/en_us/documents/turquoise/turquoise-trading-calendar/turquoise-trading-calendar-2026.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XLON",
+        "date": "2028-12-29",
+        "kind": "early",
+        "before": [
+          {
+            "name": "New Year's Eve (markets close at 12:30pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Eve (markets close at 12:30pm)",
+            "status": "confirmed",
+            "source": "https://www.londonstockexchange.com/en/resources/markets-products/business-days"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-01-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-01-09",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "National Day of Mourning for former President Jimmy Carter",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "National Day of Mourning for former President Jimmy Carter",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2025-1"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-01-20",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-02-17",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Washington's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Washington's Birthday",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-04-18",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-05-26",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Memorial Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Memorial Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-06-19",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Juneteenth National Independence Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Juneteenth National Independence Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-07-03",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Day before Independence Day (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Day before Independence Day (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-07-04",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Independence Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Independence Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-09-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Labor Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labor Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-11-27",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-11-28",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-12-24",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Christmas Eve (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Eve (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2025-12-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/content/technicalsupport/2025tradingcalendar.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-01-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-01-19",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-02-16",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Washington's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Washington's Birthday",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-04-03",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-05-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Memorial Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Memorial Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-06-19",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Juneteenth National Independence Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Juneteenth National Independence Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-07-03",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Independence Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Independence Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-09-07",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Labor Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labor Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-11-26",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69"
+          }
+        ],
+        "after": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-11-27",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69"
+          }
+        ],
+        "after": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-12-24",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Christmas Eve (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Eve (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2026-12-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/holidayandtradinghours"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-01-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-01-18",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-02-15",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Washington's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Washington's Birthday",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-03-26",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-05-31",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Memorial Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Memorial Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-06-18",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Juneteenth National Independence Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Juneteenth National Independence Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-07-05",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Independence Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Independence Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-09-06",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Labor Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labor Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-11-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-11-26",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNAS",
+        "date": "2027-12-24",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.nasdaq.com/docs/2027-trading-calendar"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-01-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-01-09",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "National Day of Mourning for former President Jimmy Carter",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "National Day of Mourning for former President Jimmy Carter",
+            "status": "confirmed",
+            "source": "https://beta.nyse.com/publicdocs/nyse/markets/american-options/rule-interpretations/2025/National_Day_of_Mourning_20250102.pdf"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-01-20",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Martin Luther King Jr. Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-02-17",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Washington's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Washington's Birthday",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-04-18",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-05-26",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Memorial Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Memorial Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-06-19",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Juneteenth National Independence Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Juneteenth National Independence Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-07-03",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Day before Independence Day (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Day before Independence Day (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-07-04",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Independence Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Independence Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-09-01",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Labor Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labor Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-11-27",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Thanksgiving Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-11-28",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Day after Thanksgiving Day (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-12-24",
+        "kind": "early",
+        "before": [
+          {
+            "name": "Christmas Eve (markets close at 1:00pm)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Eve (markets close at 1:00pm)",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "market:XNYS",
+        "date": "2025-12-25",
+        "kind": "closed",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://ir.theice.com/press/news-details/2024/NYSE-Group-Announces-2025-2026-and-2027-Holiday-and-Early-Closings-Calendar/default.aspx"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-03-09",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Canberra Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Canberra Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-04-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-04-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-04-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-04-06",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-04-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-06-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Reconciliation Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Reconciliation Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-06-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-10-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2026-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-03-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Canberra Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Canberra Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-03-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-03-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-03-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-03-29",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-04-25",
+        "kind": "holiday",
+        "before": [],
+        "after": [
+          {
+            "name": "Additional public holiday for Anzac Day",
+            "status": "confirmed",
+            "source": "https://www.cmtedd.act.gov.au/open_government/inform/act_government_media_releases/michael-pettersson-mla-media-releases/2026/anzac-day-2027-public-holiday-arrangements"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-04-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-05-31",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Reconciliation Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Reconciliation Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-06-14",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-10-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-12-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:ACT",
+        "date": "2027-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-04-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-04-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-04-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-04-06",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-05-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "May Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "May Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-06-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-08-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Picnic Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Picnic Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2026-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-03-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-03-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-03-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-03-29",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-04-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-05-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "May Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "May Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-06-14",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-08-02",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Picnic Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Picnic Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-12-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:NT",
+        "date": "2027-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-04-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-04-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-04-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-04-06",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-05-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-10-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2026-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-03-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-03-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-03-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-03-29",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-04-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-05-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-10-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-12-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:QLD",
+        "date": "2027-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-03-09",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Adelaide Cup Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Adelaide Cup Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-04-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-04-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-04-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-04-06",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-06-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-10-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Proclamation Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Proclamation Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2026-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Proclamation Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Proclamation Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-03-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Adelaide Cup Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Adelaide Cup Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-03-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-03-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-03-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-03-29",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-06-14",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-10-04",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Proclamation Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Proclamation Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-12-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:SA",
+        "date": "2027-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Proclamation Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Proclamation Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-03-09",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Eight Hours Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Eight Hours Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-04-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-04-06",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-06-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2026-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-03-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Eight Hours Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Eight Hours Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-03-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-03-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-03-29",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-06-14",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-12-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:TAS",
+        "date": "2027-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-03-08",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-03-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-03-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Saturday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Saturday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-03-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-03-29",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-06-14",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-11-02",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Melbourne Cup Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Melbourne Cup Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-12-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:VIC",
+        "date": "2027-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-03-02",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-04-03",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-04-05",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-04-06",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-04-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-06-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Western Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Western Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-09-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2026-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2026-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-01-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "New Year's Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "New Year's Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-01-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-03-01",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Labour Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Labour Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-03-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Good Friday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Good Friday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-03-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Sunday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Sunday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-03-29",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Easter Monday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Easter Monday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-04-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-04-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "ANZAC Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "ANZAC Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-06-07",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Western Australia Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Western Australia Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-09-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "King's Birthday",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "King's Birthday",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-12-25",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-12-26",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-12-27",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Christmas Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      },
+      {
+        "calendar": "region:WA",
+        "date": "2027-12-28",
+        "kind": "holiday",
+        "before": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "estimated",
+            "source": "https://github.com/vacanza/holidays"
+          }
+        ],
+        "after": [
+          {
+            "name": "Boxing Day (observed)",
+            "status": "confirmed",
+            "source": "https://www.fairwork.gov.au/employment-conditions/public-holidays/2027-public-holidays"
+          }
+        ]
+      }
+    ]
+  }
+]

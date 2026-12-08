@@ -21,6 +21,8 @@ export function SiteFooter() {
       <nav className="footer-credits" aria-label="Atlas information">
         <Link href="/countries" prefetch={false}>Country index</Link>
         <Link href="/compare" prefetch={false}>Compare calendars</Link>
+        <Link href="/planner" prefetch={false}>Working-hour planner</Link>
+        <Link href="/saved" prefetch={false}>Saved calendars</Link>
         <Link href="/regional" prefetch={false}>Regional holidays</Link>
         <Link href="/markets" prefetch={false}>Exchange calendars</Link>
         <a href="https://github.com/vacanza/holidays">Holiday data <span aria-hidden="true">↗</span></a>

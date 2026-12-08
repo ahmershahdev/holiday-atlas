@@ -1,4 +1,5 @@
 import { compareCalendars } from "../lib/comparison";
+import Link from "next/link";
 import { countries, findCountry } from "../lib/calendars";
 import { firstDate, isAtlasDate, lastDate, todayInRange } from "../lib/dates";
 import { pageMetadata } from "../lib/seo";
@@ -26,6 +27,7 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
       <header className="page-intro">
         <h1>Compare calendars</h1>
         <p>See public holidays side by side and find a shared working day in the next 30 days.</p>
+        <p><Link className="inline-source" href={`/planner?start=${start}&end=${start}`}>Find shared hours across more calendars</Link></p>
       </header>
       <form className="planner-form" action="/compare">
         <label>First country

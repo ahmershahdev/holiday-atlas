@@ -17,6 +17,8 @@ Open [localhost:3000](http://localhost:3000). The checked-in holiday snapshots a
 | `/countries` | Search by country or territory and select a calendar year. |
 | `/countries/pk/2026` | Browse Pakistan’s holidays for 2026 and download the annual `.ics` file. |
 | `/compare?first=us&second=gb&start=2026-12-24` | Compare two countries and see the first shared working day when rules are available. |
+| `/planner` | Compare shared UTC working hours across countries, regions, and exchanges. |
+| `/saved` | Follow calendars in the browser, subscribe to iCalendar feeds, and see published changes. |
 | `/regional?calendar=VIC&year=2026` | Browse Victoria’s public holidays. |
 | `/markets?calendar=XLON&year=2027` | Check London Stock Exchange closures and early closes in local exchange time. |
 

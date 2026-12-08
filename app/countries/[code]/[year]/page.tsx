@@ -75,6 +75,7 @@ export default async function CountryCalendar({ params }: Props) {
       </nav>
       <div className="calendar-actions">
         {holidays.length > 0 && <a className="text-action" href={`${pathname}/calendar.ics`}>Download calendar (.ics)</a>}
+        <Link className="text-action" href={`/saved?calendar=country%3A${country.code}`}>Follow calendar</Link>
         {code === "au" && <Link className="text-action" href={`/regional?year=${year}`}>Australian state and territory holidays</Link>}
       </div>
       {holidays.length > 0 ? (

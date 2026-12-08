@@ -20,6 +20,8 @@ flowchart LR
 
 Each annual snapshot maps a date to country codes and then to holiday names. The country index maps those codes to geographic boundary identifiers. Results include territories without a matching outline in the globe dataset. Regional and exchange snapshots group entries by state, territory, or market and year. See the [README architecture diagram and file map](https://github.com/ahmershahdev/holiday-atlas#architecture).
 
+The reviewed release history records changed events and their sources. The versioned API reads the same calendars as the planner, while saved-calendar updates filter the release history by followed calendars. See the [API and export reference](https://github.com/ahmershahdev/holiday-atlas#api-and-exports).
+
 ## Refreshing the data
 
 Use the Python generators to rebuild nationwide and supplemental snapshots. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. Without the API, shared working-day calculations use bundled rules for Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. Overlapping holidays still come from the nationwide snapshots. Rebuild after refreshing data. [Data refresh instructions](https://github.com/ahmershahdev/holiday-atlas#refresh-the-snapshots).

@@ -29,6 +29,8 @@ Open [localhost:3000](http://localhost:3000).
 | Country index | Search by name or two-letter code and select a calendar year. | `/countries?year=2027` |
 | Annual calendars | Browse nationwide holidays and download all-day events as an iCalendar file. | `/countries/pk/2026` |
 | Calendar comparison | See holiday overlaps in a 30-day window and find the first shared working day where rules are available. | `/compare?first=us&second=gb&start=2026-12-25` |
+| Working-hour planner | Compare up to eight calendars using local hours, configured weekends, and UTC overlap. | `/planner` |
+| Saved calendars | Follow calendars in this browser, subscribe in a calendar app, and review unread release updates. | `/saved` |
 | Australian regions | Browse full-day public holidays for all eight states and territories. | `/regional?calendar=VIC&year=2026` |
 | Exchanges | See full closures and early closes for NYSE, Nasdaq, and the London Stock Exchange. | `/markets?calendar=XNAS&year=2026` |
 
@@ -52,6 +54,8 @@ The directory lists **249 countries and territories**. The bundled snapshots con
 The directory and each affected annual page flag years with unavailable data. Downloads are available for years with entries. The comparison page flags gaps in the selected window, and the bundled working-day calculation requires holiday data for both countries.
 
 The bundled working-day rules cover Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. An optional HolidayOps instance can supply working-day rules for additional countries.
+
+The working-hour planner uses the selected calendars’ local time zones and same-day working hours. Verify the suggested zone and hours for your location, particularly when a country spans several time zones. The planner applies exchange early closes and shows UTC dates and hours. A missing calendar-year or a missing early-close time renders the affected overlap as unavailable.
 
 Regional and exchange calendars mark dates **Confirmed** when they match a reviewed published source and **Estimated** when they come from calendar rules alone. Each row links to its source. Regional coverage focuses on full-day statewide and territory-wide holidays. Exchange calendars show early-close times in the market’s local time.
 
@@ -81,24 +85,31 @@ flowchart LR
 | [`app/holiday-index.json`](app/holiday-index.json) | Supported years and ISO country codes mapped to globe boundary identifiers |
 | [`public/holidays/`](public/holidays/) | Annual snapshots keyed by date, then country code |
 | [`app/supplemental-calendars.json`](app/supplemental-calendars.json) | Regional and exchange snapshots keyed by calendar code and year |
-| [`app/lib/supplemental.ts`](app/lib/supplemental.ts) | Reviewed references and official additions to the supplemental calendars |
+| [`app/calendar-references.json`](app/calendar-references.json) | Reviewed sources and official additions to the supplemental calendars |
+| [`data/calendar-releases.json`](data/calendar-releases.json) | Data fingerprints and published event-level change history |
 | [`scripts/`](scripts/) | Data generation, optional HolidayOps sync, and smoke tests |
 
 ### Refresh the snapshots
 
-In a Python virtual environment, install the pinned dependencies and run:
+The GitHub refresh workflow runs weekly and can run on demand. It checks Python Holidays for updates and uploads a candidate, the dependency pins used to build it, and an event-level review report. It leaves publication to a pull request. To prepare a candidate locally, run these commands in a Python virtual environment.
 
 ```sh
 python -m pip install -r scripts/requirements.txt
-python scripts/generate-holidays.py 2025 2028
-python scripts/generate-supplemental.py
+python scripts/generate-holidays.py 2025 2028 --root .cache/calendar-candidate
+python scripts/generate-supplemental.py --root .cache/calendar-candidate
+cp app/calendar-references.json .cache/calendar-candidate/app/calendar-references.json
+npm run data:review -- --candidate .cache/calendar-candidate --report .cache/calendar-candidate/review.json
 ```
 
-To refresh a single year from [HolidayOps](https://github.com/ahmershahdev/holidayops), set `HOLIDAYOPS_URL` and, if required, `HOLIDAYOPS_API_KEY`, then run `node scripts/sync-holidayops.mjs 2028`. Allow enough API quota for one request per country and any language retries. The script replaces the year’s snapshot after all requests succeed. Rebuild after refreshing the data.
+Review the additions, removals, changed names and statuses, and any lost coverage. Include official references in the candidate before generating a release. After approval, prepare the release history with `npm run data:review -- --candidate .cache/calendar-candidate --release YYYY-MM-DD`. Copy the reviewed snapshots, index, references, dependency pins if updated, and `data/calendar-releases.json` from the candidate into the release PR. Use `--allow-coverage-loss` after confirming that a removal is intended. Rebuild after publishing so the app and exports use the same release.
+
+To refresh a single year from [HolidayOps](https://github.com/ahmershahdev/holidayops), set `HOLIDAYOPS_URL` and, if required, `HOLIDAYOPS_API_KEY`, then run `node scripts/sync-holidayops.mjs 2028 .cache/calendar-candidate`. Start with a complete candidate folder. Allow enough API quota for one request per country and any language retries. The script replaces the candidate year’s snapshot after all requests succeed.
 
 ### Run checks
 
 ```sh
+npm run data:check
+npm run test:data
 npm run build
 npm start
 ```
@@ -112,8 +123,16 @@ In a second terminal, run `npm run test:smoke`. Set `ATLAS_TEST_URL` if the runn
 | `GET /api/holidays?date=2026-08-14` | JSON object keyed by two-letter country codes, with an array of holiday names per code. Invalid dates and dates outside the supported range return `400`. |
 | `GET /countries/pk/2026/calendar.ics` | An iCalendar download for a country-year with entries. Unknown or unavailable calendars return `404`. |
 | `GET /holidays/2026.json` | The complete date-indexed snapshot for the selected year. |
+| `GET /api/v1/calendars` | Calendar IDs, supported dates, default working rules where available, and the latest release ID. |
+| `GET /api/v1/events?calendar=market%3AXNAS&start=2026-12-24&end=2026-12-25` | Calendar events and coverage for the range. Repeat `calendar` for up to 12 calendars. Add `format=csv` to download CSV. |
+| `GET /api/v1/changes?calendar=market%3AXNAS&since=2026-12-06` | Published additions, removals, and updates after a known release ID. The calendar filter and `since` are optional. |
+| `GET /api/v1/feeds/region%3AVIC` | Live iCalendar subscription for one calendar, with conditional HTTP requests. |
 | `GET /llms.txt` and `GET /llms-full.txt` | A plain-text site index and a full export of calendar data and editorial chapters. |
 | `GET /sitemap.xml` and `GET /robots.txt` | Search discovery for the public tools and country-years with entries. |
+
+Saved calendars and read status are stored in the current browser. Open **Saved calendars** to check updates, or copy a feed URL into a calendar app that supports URL subscriptions. Each calendar app controls its refresh interval.
+
+To notify an integration after a reviewed release, set `ATLAS_WEBHOOK_URL` and `ATLAS_WEBHOOK_SECRET`, then run `npm run data:notify -- YYYY-MM-DD`. The delivery uses `POST` with an `event` and `release` in the JSON body. Verify `X-Atlas-Signature` using HMAC-SHA256 over `X-Atlas-Timestamp` followed by `.` and the raw request body. Reject stale timestamps and use `X-Atlas-Delivery` to deduplicate retries. A retry for the same release uses the same delivery ID.
 
 ## Optional deployment
 
@@ -128,6 +147,8 @@ Run `npm ci`, set `ATLAS_SITE_URL` to the public origin, and run `npm run build`
 | `ATLAS_SANITY_TOKEN` | Read-only server-side token for a private Sanity dataset |
 | `ATLAS_REVALIDATION_SECRET` | Secret of at least 32 characters for immediate story refresh |
 | `ATLAS_TEST_URL` | Origin used by the smoke test suite |
+| `ATLAS_WEBHOOK_URL` | Optional HTTPS destination for the release notification command |
+| `ATLAS_WEBHOOK_SECRET` | Signing secret of at least 32 bytes for release webhooks |
 
 To publish chapters from Sanity, add the [chapter schema](cms/atlas-chapter.mjs) to your Studio and publish `atlasChapter` documents. Chapters refresh hourly, and bundled content is used when the dataset is empty or unreachable. To refresh immediately, configure the secret and send a `POST` to `/api/revalidate-story` with `Authorization: Bearer <secret>`. The endpoint is disabled until the secret is set.
 

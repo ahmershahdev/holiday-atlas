@@ -1,7 +1,10 @@
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { setTimeout } from "node:timers/promises";
 
-const index = JSON.parse(await readFile(new URL("../app/holiday-index.json", import.meta.url), "utf8"));
+const root = process.argv[3] ? resolve(process.argv[3]) : fileURLToPath(new URL("../", import.meta.url));
+const index = JSON.parse(await readFile(resolve(root, "app/holiday-index.json"), "utf8"));
 const year = Number(process.argv[2]);
 const origin = process.env.HOLIDAYOPS_URL;
 if (!origin || !index.years.includes(year)) {
@@ -42,8 +45,8 @@ for (const code of codes) {
   await setTimeout(300);
 }
 
-const output = new URL(`../public/holidays/${year}.json`, import.meta.url);
-const staging = new URL(`../public/holidays/${year}.${process.pid}.tmp`, import.meta.url);
+const output = resolve(root, `public/holidays/${year}.json`);
+const staging = resolve(root, `public/holidays/${year}.${process.pid}.tmp`);
 const sorted = Object.fromEntries(Object.entries(byDate).sort(([left], [right]) => left.localeCompare(right)));
 try {
   await writeFile(staging, JSON.stringify(sorted) + "\n", { encoding: "utf8", flag: "wx" });
