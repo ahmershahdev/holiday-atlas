@@ -1,4 +1,4 @@
-import { getHolidaysOnDate } from "./calendars";
+import { getAvailableCountryCodes, getHolidaysOnDate } from "./calendars";
 import { addDays, lastDate } from "./dates";
 
 const weekendDays: Readonly<Record<string, number[]>> = {
@@ -30,6 +30,13 @@ async function workingDays(origin: string, code: string, days: ComparedDay[]) {
 
 export async function compareCalendars(first: string, second: string, start: string) {
   const dates = Array.from({ length: 30 }, (_, offset) => addDays(start, offset)).filter((date) => date <= lastDate);
+  const end = dates[dates.length - 1];
+  const selectedYears = [...new Set(dates.map((date) => Number(date.slice(0, 4))))];
+  const coverage = await Promise.all(selectedYears.map(async (year) => ({ year, codes: await getAvailableCountryCodes(year) })));
+  const unavailable = [first, second].flatMap((code) => {
+    const years = coverage.filter(({ codes }) => !codes.has(code)).map(({ year }) => year);
+    return years.length ? [{ code, years }] : [];
+  });
   const days = await Promise.all(dates.map(async (date): Promise<ComparedDay> => {
     const holidays = await getHolidaysOnDate(date);
     return { date, first: holidays[first] ?? [], second: holidays[second] ?? [] };
@@ -40,11 +47,13 @@ export async function compareCalendars(first: string, second: string, start: str
   if (origin) {
     try {
       const [left, right] = await Promise.all([workingDays(origin, first, days), workingDays(origin, second, days)]);
-      return { holidays, end: dates[dates.length - 1], shared: days.find((_, index) => left[index] && right[index])?.date, source: "HolidayOps" };
+      return { holidays, end, unavailable, shared: days.find((_, index) => left[index] && right[index])?.date, source: "HolidayOps" };
     } catch {
       // Use only bundled weekend rules for supported countries if the service is unavailable.
     }
   }
+
+  if (unavailable.length) return { holidays, end, unavailable, shared: undefined, source: undefined };
 
   const leftWeekend = weekendDays[first];
   const rightWeekend = weekendDays[second];
@@ -52,5 +61,5 @@ export async function compareCalendars(first: string, second: string, start: str
     const weekday = new Date(day.date + "T00:00:00Z").getUTCDay();
     return !day.first.length && !day.second.length && !leftWeekend.includes(weekday) && !rightWeekend.includes(weekday);
   })?.date : undefined;
-  return { holidays, end: dates[dates.length - 1], shared, source: leftWeekend && rightWeekend ? "Bundled nationwide calendars" : undefined };
+  return { holidays, end, unavailable, shared, source: leftWeekend && rightWeekend ? "Bundled nationwide calendars" : undefined };
 }

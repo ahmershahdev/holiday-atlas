@@ -1,105 +1,92 @@
 <p align="center">
-  <img src="app/icon.svg" width="72" height="72" alt="Holiday Atlas globe and calendar logo">
+  <img src="public/holiday-atlas-logo.png" alt="Holiday Atlas globe and calendar logo" width="96" height="96">
 </p>
 
 # Holiday Atlas
 
-Holiday Atlas maps nationwide public holidays on a satellite globe and publishes searchable yearly calendars for **249 countries and territories** from **2025 to 2028**. An editorial story explains why dates differ across lunar calendars, working weeks, and trading schedules.
+Explore public holidays on an interactive satellite globe, compare two countries’ calendars, and check Australian regional holidays and stock exchange schedules. Holiday Atlas runs locally with bundled data and editorial content.
 
-![Holiday Atlas globe centered on Pakistan with holidays highlighted for August 14, 2026](docs/images/globe.webp)
+[Quick start](#quick-start) · [Features](#features) · [Data coverage](#data-coverage) · [Development](#development) · [Optional deployment](#optional-deployment)
 
-## Explore
+![Satellite globe centered on Pakistan with public holidays highlighted on August 14, 2026](docs/images/globe.webp)
 
-- **Global explorer** — Pick a date to see which countries observe a holiday. Activate the globe to rotate, zoom, or reset the view.
-- **Country index** — Search by name or two-letter code and choose a year. A URL such as `/countries?year=2027` retains the year on reload.
-- **Share and focus** — Copy a selected date as a link, such as `/?date=2026-08-14`, or select the globe control beside a result to center its country.
-- **Compare calendars** — Choose two countries and a starting date at `/compare` to see holiday overlaps in a 30-day window and the first shared working day when rules are available.
-- **Annual calendars** — Open a country’s calendar from the index or the daily results and download its all-day holidays as an `.ics` file. For example, `/countries/pk/2026` shows Pakistan’s nationwide holidays for 2026.
-- **Regional calendars** — Browse all eight Australian states and territories at `/regional`.
-- **Exchange calendars** — See full closures and early closes for NYSE, Nasdaq, and the London Stock Exchange at `/markets`. Regional and exchange calendars link to their sources and label confirmed and estimated dates.
+## Quick start
 
-## Screenshots
-
-| Country index | Calendar comparison |
-| --- | --- |
-| ![Country index with the themed calendar year menu open](docs/images/country-index.webp) | ![US and UK holiday comparison showing a shared working day and overlapping holidays](docs/images/comparison.webp) |
-
-| Australian regional holidays | Exchange calendars |
-| --- | --- |
-| ![Victoria regional calendar with confirmed dates and published sources](docs/images/regional.webp) | ![Mobile exchange calendar showing a full closure and early close](docs/images/markets.webp) |
-
-## Run locally
-
-With Node.js 22.19 or newer:
+**Requirements** · Node.js 22.19 or newer and npm. Python is only needed to regenerate the calendar snapshots.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The checked-in snapshots and editorial chapters support local use without API keys.
+Open [localhost:3000](http://localhost:3000).
 
-## Architecture
+## Features
 
-Next.js reads the annual snapshots for the homepage, date API, country-year pages, comparison, iCalendar downloads, and plain-text export. The browser fetches other dates from the date API and loads Three.js and the satellite texture when the globe is activated. Supplemental snapshots power the Australian and exchange calendars. Sanity can supply published story chapters, with the bundled chapters as the default.
+| Tool | What you can do | Example path |
+| --- | --- | --- |
+| Date explorer | Pick a date, share its URL, and center the globe on a holiday result. | `/?date=2026-08-14` |
+| Country index | Search by name or two-letter code and select a calendar year. | `/countries?year=2027` |
+| Annual calendars | Browse nationwide holidays and download all-day events as an iCalendar file. | `/countries/pk/2026` |
+| Calendar comparison | See holiday overlaps in a 30-day window and find the first shared working day where rules are available. | `/compare?first=us&second=gb&start=2026-12-25` |
+| Australian regions | Browse full-day public holidays for all eight states and territories. | `/regional?calendar=VIC&year=2026` |
+| Exchanges | See full closures and early closes for NYSE, Nasdaq, and the London Stock Exchange. | `/markets?calendar=XNAS&year=2026` |
+
+| Country index | Country comparison |
+| --- | --- |
+| ![Country index with the calendar year menu open](docs/images/country-index.webp) | ![US and UK holidays shown side by side](docs/images/comparison.webp) |
+| **Australian regional holidays** | **Exchange calendars** |
+| ![Victoria holiday calendar with sources and confirmed dates](docs/images/regional.webp) | ![Mobile exchange calendar with a full closure and an early close](docs/images/markets.webp) |
+
+## Data coverage
+
+The directory lists **249 countries and territories**. The bundled snapshots contain holiday entries for:
+
+| Year | Countries and territories with entries |
+| --- | ---: |
+| 2025 | 245 |
+| 2026 | 245 |
+| 2027 | 245 |
+| 2028 | 244 |
+
+The directory and each affected annual page flag years with unavailable data. Downloads are available for years with entries. The comparison page flags gaps in the selected window, and the bundled working-day calculation requires holiday data for both countries.
+
+The bundled working-day rules cover Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. An optional HolidayOps instance can supply working-day rules for additional countries.
+
+Regional and exchange calendars mark dates **Confirmed** when they match a reviewed published source and **Estimated** when they come from calendar rules alone. Each row links to its source. Regional coverage focuses on full-day statewide and territory-wide holidays. Exchange calendars show early-close times in the market’s local time.
+
+## Development
+
+### Architecture
+
+The Next.js app serves the date explorer, country calendars, comparison, and exports from bundled JSON snapshots. The browser loads Three.js and the satellite texture when the globe is activated. Sanity can supply the editorial story.
 
 ```mermaid
 flowchart LR
-    Python["Python Holidays"] --> Generate["Python snapshot generator"]
-    HolidayOps["HolidayOps API (optional)"] --> Sync["Node.js snapshot refresh"]
-    Generate --> Snapshots["Annual JSON snapshots"]
-    Sync --> Snapshots
-    Snapshots --> API["Date API"]
-    API --> Explorer["Browser date explorer"]
-    Explorer --> Globe["Interactive 3D globe"]
-    Snapshots --> Calendars["Next.js country-year pages"]
-    Calendars --> Download["iCalendar download"]
-    Snapshots --> Compare["Country comparison"]
-    HolidayOps --> Compare
+    Python["Python Holidays"] --> Nationwide["Nationwide snapshots"]
     Python --> Supplemental["Regional and exchange snapshots"]
-    Supplemental --> Pilot["Regional and exchange calendars"]
-    Snapshots --> Export["Full-text export"]
-    Supplemental --> Export
-    Sanity["Sanity CMS (optional)"] --> Story["Editorial chapters"]
-    Bundled["Bundled chapters"] --> Story
-    Story --> Home["Homepage story"]
-    Story --> Export
+    HolidayOps["Optional HolidayOps API"] --> Nationwide
+    HolidayOps --> Compare["Working-day comparison"]
+    Nationwide --> Explorer["Date API and globe"]
+    Nationwide --> Calendars["Country pages and iCalendar"]
+    Nationwide --> Compare
+    Supplemental --> Regional["Regional and market calendars"]
+    Sources["Reviewed published schedules"] --> Regional
+    Story["Bundled or Sanity chapters"] --> Home["Editorial story"]
 ```
 
-### Data model
+| Path | Contents |
+| --- | --- |
+| [`app/`](app/) | Next.js routes, UI, and shared calendar logic |
+| [`app/holiday-index.json`](app/holiday-index.json) | Supported years and ISO country codes mapped to globe boundary identifiers |
+| [`public/holidays/`](public/holidays/) | Annual snapshots keyed by date, then country code |
+| [`app/supplemental-calendars.json`](app/supplemental-calendars.json) | Regional and exchange snapshots keyed by calendar code and year |
+| [`app/lib/supplemental.ts`](app/lib/supplemental.ts) | Reviewed references and official additions to the supplemental calendars |
+| [`scripts/`](scripts/) | Data generation, optional HolidayOps sync, and smoke tests |
 
-Each nationwide snapshot maps a date to a country code and then to an array of holiday names. The country index maps each two-letter code to its numeric boundary identifier. The supplemental snapshot groups Australian and exchange entries by calendar code and year.
+### Refresh the snapshots
 
-```mermaid
-erDiagram
-    COUNTRY ||--o{ OBSERVANCE : records
-    YEAR_SNAPSHOT ||--o{ OBSERVANCE : contains
-    SUPPLEMENTAL_CALENDAR ||--o{ SUPPLEMENTAL_ENTRY : contains
-    COUNTRY {
-        string alpha2
-        string numeric_code
-    }
-    YEAR_SNAPSHOT {
-        int year
-    }
-    OBSERVANCE {
-        date day
-        string name
-    }
-    SUPPLEMENTAL_CALENDAR {
-        string code
-        int year
-    }
-    SUPPLEMENTAL_ENTRY {
-        date day
-        string name
-        string kind
-    }
-```
-
-## Refresh the holiday data
-
-The app serves checked-in annual JSON files. To regenerate them, install the pinned Python dependencies in a virtual environment and run:
+In a Python virtual environment, install the pinned dependencies and run:
 
 ```sh
 python -m pip install -r scripts/requirements.txt
@@ -107,44 +94,52 @@ python scripts/generate-holidays.py 2025 2028
 python scripts/generate-supplemental.py
 ```
 
-To refresh a year from a deployed [HolidayOps](https://github.com/ahmershahdev/holidayops) API, set `HOLIDAYOPS_URL` to its origin and `HOLIDAYOPS_API_KEY` to an API key if required. Run `node scripts/sync-holidayops.mjs 2028`. Use a key with enough quota for one request per country, plus language fallbacks. The script writes the same snapshot format as the Python generator and replaces the year file after all requests succeed.
+To refresh a single year from [HolidayOps](https://github.com/ahmershahdev/holidayops), set `HOLIDAYOPS_URL` and, if required, `HOLIDAYOPS_API_KEY`, then run `node scripts/sync-holidayops.mjs 2028`. Allow enough API quota for one request per country and any language retries. The script replaces the year’s snapshot after all requests succeed. Rebuild after refreshing the data.
 
-The comparison page uses the same server-only HolidayOps environment variables to request business days when the service is configured. The bundled fallback covers Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States using nationwide holiday snapshots and standard weekend rules. Pairs outside that fallback still show holiday overlaps.
-
-Regional and exchange dates come from Python Holidays. A date gets the **Confirmed** label when it matches a reviewed published schedule for the selected calendar. **Estimated** identifies other rule-based entries. Each entry links to its source.
-
-## Edit the calendar story
-
-The app ships with three editorial chapters in `app/lib/story.ts`. To edit them in Sanity, register [the chapter schema](cms/atlas-chapter.mjs) in your Studio and publish `atlasChapter` documents. Configure `ATLAS_SANITY_PROJECT` and `ATLAS_SANITY_DATASET` on the Next.js server. A private dataset also needs a read-only `ATLAS_SANITY_TOKEN`. Published chapters are sorted by order and revalidated hourly. The bundled chapters remain available if the dataset is empty or unreachable.
-
-## Optional deployment
+### Run checks
 
 ```sh
-npm ci
 npm run build
 npm start
 ```
 
-With the local server running, use `npm run test:smoke` to exercise the date API, comparison, calendar downloads, regional and exchange views, and sitemap. Set `ATLAS_TEST_URL` if the server uses a different origin.
+In a second terminal, run `npm run test:smoke`. Set `ATLAS_TEST_URL` if the running server uses a different origin. The suite checks the date API, comparisons, annual downloads, supplemental calendars, coverage gaps, and discovery endpoints.
 
-Set `ATLAS_SITE_URL` to the final public origin before building. The default is the planned `https://atlas.ahmershah.dev` origin. The production server publishes `/robots.txt`, `/sitemap.xml`, and statically rendered country calendars at paths such as `/countries/pk/2026`. Calendar pages include Schema.org `Event` data describing nationwide observances.
+### API and exports
 
-Public pages have canonical and social preview metadata. Country pages and the index include visible breadcrumbs and Schema.org `BreadcrumbList` markup. `/llms.txt` lists the available tools. `/llms-full.txt` includes nationwide, regional, and exchange entries, iCalendar links, and the full story.
+| Endpoint | Response |
+| --- | --- |
+| `GET /api/holidays?date=2026-08-14` | JSON object keyed by two-letter country codes, with an array of holiday names per code. Invalid dates and dates outside the supported range return `400`. |
+| `GET /countries/pk/2026/calendar.ics` | An iCalendar download for a country-year with entries. Unknown or unavailable calendars return `404`. |
+| `GET /holidays/2026.json` | The complete date-indexed snapshot for the selected year. |
+| `GET /llms.txt` and `GET /llms-full.txt` | A plain-text site index and a full export of calendar data and editorial chapters. |
+| `GET /sitemap.xml` and `GET /robots.txt` | Search discovery for the public tools and country-years with entries. |
 
-The country index and annual pages revalidate daily. The homepage and full-text export revalidate hourly. Browsers can cache public holiday snapshots for five minutes. Rebuild after replacing snapshots so every view uses the same release.
+## Optional deployment
 
-For immediate story invalidation, configure a random `ATLAS_REVALIDATION_SECRET` of at least 32 characters and have Sanity send a POST to `/api/revalidate-story` with the header `Authorization: Bearer <secret>`. The next requests regenerate the homepage and full-text story. The endpoint is disabled by default.
+Run `npm ci`, set `ATLAS_SITE_URL` to the public origin, and run `npm run build` followed by `npm start` on a Next.js-compatible host. The origin sets canonical URLs, the sitemap, and links in text exports. Local builds default to `http://localhost:3000`.
 
-## Sources
+| Environment variable | Purpose |
+| --- | --- |
+| `ATLAS_SITE_URL` | Public site origin for hosted builds |
+| `HOLIDAYOPS_URL` | HolidayOps origin for optional working-day lookups and snapshot sync |
+| `HOLIDAYOPS_API_KEY` | Server-side credential if HolidayOps requires one |
+| `ATLAS_SANITY_PROJECT` and `ATLAS_SANITY_DATASET` | Optional Sanity project and dataset for the editorial story |
+| `ATLAS_SANITY_TOKEN` | Read-only server-side token for a private Sanity dataset |
+| `ATLAS_REVALIDATION_SECRET` | Secret of at least 32 characters for immediate story refresh |
+| `ATLAS_TEST_URL` | Origin used by the smoke test suite |
 
-- [Python Holidays](https://github.com/vacanza/holidays) supplies the bundled nationwide, Australian regional, and exchange snapshots. The regional and exchange pages link to their published references.
-- [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/) supplies the satellite imagery.
-- [Natural Earth](https://www.naturalearthdata.com/) supplies the country boundaries. Territories without a matching outline still appear in the results.
-- [flag-icons](https://github.com/lipis/flag-icons) supplies the locally bundled flags.
+To publish chapters from Sanity, add the [chapter schema](cms/atlas-chapter.mjs) to your Studio and publish `atlasChapter` documents. Chapters refresh hourly, and bundled content is used when the dataset is empty or unreachable. To refresh immediately, configure the secret and send a `POST` to `/api/revalidate-story` with `Authorization: Bearer <secret>`. The endpoint is disabled until the secret is set.
 
-## Project documentation
+## Sources and contributing
 
-[GitHub Wiki](https://github.com/ahmershahdev/holiday-atlas/wiki) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+- Calendar data comes from [Python Holidays](https://github.com/vacanza/holidays) and the published schedules linked from regional and exchange entries.
+- Satellite imagery comes from [NASA Blue Marble](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/).
+- Globe boundaries come from [Natural Earth](https://www.naturalearthdata.com/) through World Atlas. The daily results include territories whose boundaries are unavailable on the globe.
+- Flag icons come from [flag-icons](https://github.com/lipis/flag-icons/).
+- The logo is available as a [512 × 512 PNG](public/holiday-atlas-logo.png) and an [SVG](app/icon.svg).
+
+[Contributing](CONTRIBUTING.md) · [GitHub Wiki](https://github.com/ahmershahdev/holiday-atlas/wiki) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 ## License
 

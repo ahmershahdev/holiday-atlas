@@ -18,12 +18,12 @@ flowchart LR
     Editorial --> Export
 ```
 
-Each annual snapshot maps a date to country codes and then to holiday names. The country index maps those codes to geographic boundary identifiers. Results include territories without a matching outline in the globe dataset. Regional and exchange snapshots group entries by state, territory, or market and year. The [README’s data model](https://github.com/ahmershahdev/holiday-atlas#data-model) shows these relationships in an ER diagram.
+Each annual snapshot maps a date to country codes and then to holiday names. The country index maps those codes to geographic boundary identifiers. Results include territories without a matching outline in the globe dataset. Regional and exchange snapshots group entries by state, territory, or market and year. See the [README architecture diagram and file map](https://github.com/ahmershahdev/holiday-atlas#architecture).
 
 ## Refreshing the data
 
-Use the Python generators to rebuild nationwide and supplemental snapshots. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. Without the API, shared working-day calculations use bundled rules for Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. Overlapping holidays still come from the nationwide snapshots. Rebuild after refreshing data. [Data refresh instructions](https://github.com/ahmershahdev/holiday-atlas#refresh-the-holiday-data).
+Use the Python generators to rebuild nationwide and supplemental snapshots. A configured HolidayOps instance can refresh a nationwide year and answer comparison working-day queries. Without the API, shared working-day calculations use bundled rules for Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. Overlapping holidays still come from the nationwide snapshots. Rebuild after refreshing data. [Data refresh instructions](https://github.com/ahmershahdev/holiday-atlas#refresh-the-snapshots).
 
 ## Content and discovery
 
-The story runs on bundled chapters by default and can read published chapters from Sanity. Country-year pages include canonical URLs, social preview metadata, and breadcrumb and holiday structured data. `/sitemap.xml` lists the tools and annual pages. `/llms.txt` lists the available tools, and `/llms-full.txt` includes nationwide, regional, and exchange calendars with their status and export links.
+The story runs on bundled chapters by default and can read published chapters from Sanity. Country-year pages include canonical URLs, social preview metadata, and breadcrumb and holiday structured data. `/sitemap.xml` lists the tools and annual pages with holiday entries. `/llms.txt` lists the available tools. `/llms-full.txt` includes nationwide, regional, and exchange calendars with their data status and export links where available.

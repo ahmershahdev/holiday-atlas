@@ -26,7 +26,7 @@ Open [localhost:3000](http://localhost:3000). The checked-in holiday snapshots a
 
 ![Mobile exchange view showing the full-closure and early-close labels](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/markets.webp)
 
-Use **Download calendar** on a country-year page, then import the `.ics` file in your calendar app. For regional and exchange schedules, use each date’s source to check a published confirmation or find the rule-based estimate.
+Use **Download calendar** on a country-year page with holiday data, then import the `.ics` file in your calendar app. For regional and exchange schedules, use each date’s source to check a published confirmation or find the rule-based estimate.
 
 ## Optional hosting
 

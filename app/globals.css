@@ -463,6 +463,7 @@ html { scroll-behavior: smooth; }
   border-bottom: 1px solid var(--line);
 }
 .country-directory a:hover { color: var(--accent); }
+.country-directory small { display: block; color: var(--muted); }
 .annual-holidays li {
   display: grid;
   grid-template-columns: minmax(100px, .28fr) 1fr;

@@ -21,7 +21,7 @@ function supplementalSections(calendars: readonly { code: string; name: string }
       ...entries.map(({ date, name, kind, confirmed, source }) => {
         const category = kind === "early" ? "Early close" : kind === "closed" ? "Full closure" : "Public holiday";
         const status = confirmed ? "Confirmed" : "Estimated";
-        return `- ${date}: ${singleLine(name)} (${category}, ${status})${source ? ` — ${source}` : ""}`;
+        return `- ${date}: ${singleLine(name)} (${category}, ${status}) — ${source}`;
       }),
       "",
     ];
@@ -34,10 +34,11 @@ export async function GET() {
     Promise.all(countries.flatMap(({ code, name }) => years.map(async (year) => {
       const holidays = await getHolidays(code, year);
       const url = new URL(calendarPath(code, year), siteUrl).href;
+      const entries = holidays.length
+        ? [`iCalendar: ${url}/calendar.ics`, "", ...holidays.map(({ date, name }) => `- ${date}: ${singleLine(name)}`)]
+        : ["", "Nationwide public holiday data is unavailable for this year."];
       return [
-        `### ${name} (${code}) — ${year}`, "", `Calendar: ${url}`, `iCalendar: ${url}/calendar.ics`, "",
-        ...(holidays.length ? holidays.map(({ date, name }) => `- ${date}: ${singleLine(name)}`) : ["No nationwide public holidays are recorded."]),
-        "",
+        `### ${name} (${code}) — ${year}`, "", `Calendar: ${url}`, ...entries, "",
       ].join("\n");
     }))),
   ]);

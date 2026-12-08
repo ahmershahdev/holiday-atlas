@@ -4,7 +4,6 @@ import { markets, regions, supplementalEntries } from "./lib/supplemental";
 
 export type CalendarQuery = { calendar?: string | string[]; year?: string | string[] };
 const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
-const dataSource = "https://github.com/vacanza/holidays";
 const fairWork = "https://www.fairwork.gov.au/employment-conditions/public-holidays";
 
 export default function SupplementalCalendar({ query, exchange }: { query: CalendarQuery; exchange?: boolean }) {
@@ -32,7 +31,7 @@ export default function SupplementalCalendar({ query, exchange }: { query: Calen
       </form>
       <h2 className="planner-title">{calendar.name} · {year}</h2>
       <p className="comparison-source">
-        {market ? `Early-close times use ${market.timeZone}. ` : "Local exceptions and part-day observances vary by location. "}
+        {market ? `Early-close times use ${market.timeZone}. ` : "Dates cover full-day statewide and territory-wide holidays. Local exceptions may apply. "}
         Confirmed dates match a published schedule. Estimated dates are calculated from calendar rules.
       </p>
       <p className="comparison-source">
@@ -50,7 +49,7 @@ export default function SupplementalCalendar({ query, exchange }: { query: Calen
                   <td>{name}{exchange && <small>{kind === "early" ? "Early close" : "Full closure"}</small>}</td>
                   <td>
                     <span className={`date-status${confirmed ? " is-confirmed" : ""}`}>{confirmed ? "Confirmed" : "Estimated"}</span>
-                    <small><a className="inline-source" href={source ?? dataSource}>{confirmed ? "Published source" : "Python Holidays"}</a></small>
+                    <small><a className="inline-source" href={source}>{confirmed ? "Published source" : "Python Holidays"}</a></small>
                   </td>
                 </tr>
               ))}
