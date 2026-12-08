@@ -15,6 +15,12 @@
 
 ![Holiday Atlas globe centered on Pakistan on August 14, 2026](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/globe.webp)
 
+## Project walkthrough and writing
+
+The project page includes screenshots and a narrated walkthrough. The case study describes how the globe, planner, API, and exports share a reviewed calendar release. The companion article explains what partial and unavailable calendars mean for callers.
+
+[Project page](https://ahmershah.dev/projects/holiday-atlas) · [Watch the walkthrough](https://ahmershah.dev/projects/holiday-atlas/walkthrough-720.mp4) · [Read the case study](https://ahmershah.dev/blogs/holiday-atlas-case-study-calendar-coverage) · [Read the article on missing calendar data](https://ahmershah.dev/blogs/when-a-holiday-calendar-is-missing)
+
 ## Explore by date
 
 Pick a date to see where a public holiday is observed. Use **Copy date link** to share it, or select the globe control beside a result to center the view on that country. You can also rotate, zoom, and reset the globe directly.
@@ -27,7 +33,7 @@ The country index lists **249 countries and territories** for **2025–2030**. S
 
 ## Compare dates and check closures
 
-Choose two countries and a start date to see overlapping holidays in the following 30 days. When working-day rules are available, Holiday Atlas also shows the first day both countries are working.
+Choose two countries and a start date to see overlapping holidays in the following 30 days. Where both calendars have coverage, Holiday Atlas uses bundled holidays and weekend defaults to estimate the first shared working day.
 
 ![US and UK holiday comparison with shared holiday rows](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/comparison.webp)
 

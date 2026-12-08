@@ -10,6 +10,12 @@ Explore public holidays on a satellite globe, compare countries, and find shared
 
 ![Satellite globe centered on Pakistan with public holidays highlighted on August 14, 2026](docs/images/globe.webp)
 
+## Project walkthrough and writing
+
+The project page includes screenshots and a narrated walkthrough of the globe, calendar comparison, working-hour planner, and coverage notes.
+
+[Project page](https://ahmershah.dev/projects/holiday-atlas) · [Watch the walkthrough](https://ahmershah.dev/projects/holiday-atlas/walkthrough-720.mp4) · [Read the case study](https://ahmershah.dev/blogs/holiday-atlas-case-study-calendar-coverage) · [Read the article on missing calendar data](https://ahmershah.dev/blogs/when-a-holiday-calendar-is-missing)
+
 ## Quick start
 
 **Requirements** · Node.js 22.19 or newer and npm. Python is only needed to regenerate the calendar snapshots.
