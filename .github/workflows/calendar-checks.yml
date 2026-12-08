@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22.19.0
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run data:check --if-present
       - run: npm run build
       - name: Test the production server
