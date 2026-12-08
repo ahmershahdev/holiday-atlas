@@ -109,7 +109,10 @@ test("country-years with unavailable data stay readable without publishing an em
 
 test("new pages are discoverable and country directory URLs still work", async () => {
   const sitemap = await page("/sitemap.xml");
-  for (const pathname of ["/compare", "/regional", "/markets", "/countries/pk/2026"]) assert.ok(sitemap.includes(`${pathname}</loc>`));
+  for (const pathname of ["/compare", "/planner", "/saved", "/regional", "/markets", "/countries/pk/2026"]) assert.ok(sitemap.includes(`${pathname}</loc>`));
+  const sitemapOrigin = /<loc>(https?:\/\/[^/]+)\/<\/loc>/.exec(sitemap)?.[1];
+  assert.ok(sitemapOrigin);
+  assert.ok((await page("/robots.txt")).includes(`Sitemap: ${sitemapOrigin}/sitemap.xml`));
   assert.ok(sitemap.includes("/countries/lk/2027</loc>"));
   assert.ok(!sitemap.includes("/countries/lk/2028</loc>"));
   const directory = await page("/countries?year=2027");
@@ -119,12 +122,89 @@ test("new pages are discoverable and country directory URLs still work", async (
 
 test("text exports include planning tools and the new calendar data", async () => {
   const index = await page("/llms.txt");
-  for (const pathname of ["/compare", "/regional", "/markets"]) assert.ok(index.includes(pathname + ")"));
+  for (const pathname of ["/compare", "/planner", "/saved", "/regional", "/markets", "/api/v1/calendars", "/api/v1/changes", "/api/v1/feeds/region%3AVIC"]) assert.ok(index.includes(pathname + ")"));
+  assert.match(index, /^# Holiday Atlas\n\n> Holiday Atlas/);
+  assert.match(index, /\/wiki\/API-and-feeds/);
   const full = await page("/llms-full.txt");
+  const catalog = await (await request("/api/v1/calendars")).json();
+  for (const text of [index, full]) {
+    assert.ok(text.includes(`Current calendar data release is ${catalog.release}.`));
+    assert.ok(text.includes(`${catalog.firstDate} through ${catalog.lastDate}`));
+  }
+  assert.match(full, /\/planner\)/);
+  assert.match(full, /\/saved\)/);
+  assert.match(full, /\/api\/v1\/events\?calendar=market%3AXNAS/);
+  assert.match(full, /\/api\/v1\/feeds\/region%3AVIC/);
+  const snapshot2028 = await (await request("/holidays/2028.json")).json();
+  const covered = new Set(Object.values(snapshot2028).flatMap((dates) => Object.keys(dates)));
+  assert.ok(full.includes(`2028 — ${covered.size} countries and territories with entries`));
   assert.match(full, /\/countries\/pk\/2026\/calendar\.ics/);
   assert.match(full, /\/countries\/lk\/2028\n\nNationwide public holiday data is unavailable for this year\./);
   assert.doesNotMatch(full, /\/countries\/lk\/2028\/calendar\.ics/);
   assert.match(full, /Melbourne Cup Day \(Public holiday, Confirmed\)/);
   assert.match(full, /Early close, Confirmed/);
   assert.match(full, /Early close, Estimated\) — https:\/\/github\.com\/vacanza\/holidays/);
+});
+
+test("the versioned API provides calendar, range, CSV, and release history responses", async () => {
+  const catalog = await (await request("/api/v1/calendars")).json();
+  assert.ok(catalog.calendars.some(({ id }) => id === "market:XNAS"));
+  assert.ok(catalog.calendars.some(({ id }) => id === "country:LK"));
+  const selection = "start=2026-12-24&end=2026-12-25&calendar=market%3AXNAS&calendar=region%3AVIC";
+  const response = await request(`/api/v1/events?${selection}`);
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.release, catalog.release);
+  assert.ok(data.events.some(({ calendar, kind, closeTime, status }) => calendar === "market:XNAS" && kind === "early" && closeTime === "13:00" && status === "confirmed"));
+  const csv = await request(`/api/v1/events?${selection}&format=csv`);
+  assert.match(csv.headers.get("content-type"), /text\/csv/);
+  assert.match(await csv.text(), /"market:XNAS","2026-12-24","early".*"13:00"/);
+  const gap = await (await request("/api/v1/events?start=2028-01-01&end=2028-01-01&calendar=country%3ALK")).json();
+  assert.deepEqual(gap.coverage, [{ calendar: "country:LK", unavailableYears: [2028] }]);
+  assert.equal((await request("/api/v1/events?start=2026-01-01&end=2028-01-01&calendar=country%3APK")).status, 400);
+  assert.equal((await request("/api/v1/events?start=2026-01-01&end=2026-01-01&calendar=unknown")).status, 400);
+  const changes = await (await request("/api/v1/changes?calendar=market%3AXNAS&since=2026-12-06")).json();
+  assert.ok(changes.releases.flatMap(({ changes }) => changes).some(({ after, date }) => date === "2026-12-24" && after[0].status === "confirmed"));
+  assert.ok(changes.releases.every(({ changes }) => changes.every(({ calendar }) => calendar === "market:XNAS")));
+  assert.equal((await request("/api/v1/changes?since=unknown")).status, 400);
+});
+
+test("subscription feeds keep all-day holidays, use UTC for early closes, and support revalidation", async () => {
+  const path = "/api/v1/feeds/market%3AXNAS";
+  const feed = await request(path);
+  assert.equal(feed.status, 200);
+  assert.match(feed.headers.get("content-type"), /text\/calendar/);
+  assert.match(await feed.text(), /DTSTART:20261224T180000Z\r\nSUMMARY:Christmas Eve \(markets close at 1:00pm\)/);
+  const cached = await fetch(new URL(path, base), { headers: { "If-None-Match": feed.headers.get("etag") } });
+  assert.equal(cached.status, 304);
+  const country = await page("/api/v1/feeds/country%3APK");
+  assert.match(country, /DTSTART;VALUE=DATE:20260814/);
+  assert.equal((await request("/api/v1/feeds/country%3ABV")).status, 404);
+});
+
+function planQuery(day, selections) {
+  const query = new URLSearchParams({ start: day, end: day });
+  for (const [index, { id, zone, open, close, weekend = [0, 6] }] of selections.entries()) {
+    query.append("calendar", id);
+    query.append("zone", zone);
+    query.append("open", open);
+    query.append("close", close);
+    for (const weekday of weekend) query.append(`weekend-${index}`, weekday);
+  }
+  return `/planner?${query}`;
+}
+
+test("the working-hour planner applies market early closes, daylight saving, and coverage gaps", async () => {
+  const nasdaq = { id: "market:XNAS", zone: "America/New_York", open: "09:30", close: "16:00" };
+  const nyse = { ...nasdaq, id: "market:XNYS" };
+  const london = { id: "market:XLON", zone: "Europe/London", open: "08:00", close: "16:30" };
+  const sriLanka = { id: "country:LK", zone: "Asia/Colombo", open: "09:00", close: "17:00" };
+  const early = calendarRow(await page(planQuery("2026-12-24", [nasdaq, nyse])), "2026-12-24");
+  assert.match(early, /<td>14:30–18:00<\/td>/);
+  const summer = calendarRow(await page(planQuery("2026-07-06", [nyse, london])), "2026-07-06");
+  assert.match(summer, /<td>13:30–15:30<\/td>/);
+  const missing = calendarRow(await page(planQuery("2028-01-04", [nyse, sriLanka])), "2028-01-04");
+  assert.match(missing, /<td>Unavailable<\/td>/);
+  assert.match(missing, /Holiday data unavailable/);
+  assert.match(await page(planQuery("2026-07-06", [{ ...london, zone: "UTC" }])), /role="alert"/);
 });

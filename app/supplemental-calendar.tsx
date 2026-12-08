@@ -1,4 +1,5 @@
 import { years } from "./lib/calendars";
+import Link from "next/link";
 import { todayInRange } from "./lib/dates";
 import { markets, regions, supplementalEntries } from "./lib/supplemental";
 
@@ -37,6 +38,7 @@ export default function SupplementalCalendar({ query, exchange }: { query: Calen
       <p className="comparison-source">
         <a className="inline-source" href={market?.source ?? fairWork}>{market ? "Exchange schedule" : "Fair Work Ombudsman calendars"}</a>
       </p>
+      <Link className="text-action" href={`/saved?calendar=${exchange ? "market" : "region"}%3A${calendar.code}`}>Follow calendar</Link>
       {entries.length ? (
         <div className="planner-table-wrap">
           <table className="planner-table">

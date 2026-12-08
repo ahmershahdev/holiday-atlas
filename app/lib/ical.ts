@@ -26,17 +26,22 @@ function foldLine(line: string) {
 const icalDate = (date: string) => date.replaceAll("-", "");
 const icalTimestamp = (now: Date) => now.toISOString().replace(/[-:]|\.\d{3}/g, "");
 
-export function calendarIcs(country: { code: string; name: string }, year: number, holidays: Holiday[], now = new Date()) {
+type ICalendarEvent = Holiday & { key: string; instant?: number; description?: string };
+
+export function renderIcs(title: string, entries: ICalendarEvent[], now = new Date()) {
   const timestamp = icalTimestamp(now);
-  const events = holidays.flatMap(({ date, name }) => {
-    const uid = createHash("sha256").update(JSON.stringify([country.code, date, name])).digest("hex").slice(0, 32);
+  const events = entries.flatMap(({ key, date, name, instant, description }) => {
+    const uid = createHash("sha256").update(JSON.stringify([key, date, name])).digest("hex").slice(0, 32);
+    const times = instant === undefined
+      ? [`DTSTART;VALUE=DATE:${icalDate(date)}`, `DTEND;VALUE=DATE:${icalDate(addDays(date, 1))}`]
+      : [`DTSTART:${icalTimestamp(new Date(instant))}`];
     return [
       "BEGIN:VEVENT",
       `UID:${uid}@holiday-atlas`,
       `DTSTAMP:${timestamp}`,
-      `DTSTART;VALUE=DATE:${icalDate(date)}`,
-      `DTEND;VALUE=DATE:${icalDate(addDays(date, 1))}`,
+      ...times,
       `SUMMARY:${icalText(name)}`,
+      ...(description ? [`DESCRIPTION:${icalText(description)}`] : []),
       "TRANSP:TRANSPARENT",
       "END:VEVENT",
     ];
@@ -46,8 +51,12 @@ export function calendarIcs(country: { code: string; name: string }, year: numbe
     "VERSION:2.0",
     "PRODID:-//Holiday Atlas//Public Holidays//EN",
     "CALSCALE:GREGORIAN",
-    `X-WR-CALNAME:${icalText(`${country.name} public holidays ${year}`)}`,
+    `X-WR-CALNAME:${icalText(title)}`,
     ...events,
     "END:VCALENDAR",
   ].map(foldLine).join("\r\n") + "\r\n";
+}
+
+export function calendarIcs(country: { code: string; name: string }, year: number, holidays: Holiday[], now = new Date()) {
+  return renderIcs(`${country.name} public holidays ${year}`, holidays.map((holiday) => ({ ...holiday, key: country.code })), now);
 }

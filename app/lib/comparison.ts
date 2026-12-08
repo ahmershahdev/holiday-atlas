@@ -1,9 +1,6 @@
 import { getAvailableCountryCodes, getHolidaysOnDate } from "./calendars";
+import { countryRules } from "./country-working-rules";
 import { addDays, lastDate } from "./dates";
-
-const weekendDays: Readonly<Record<string, number[]>> = {
-  AU: [0, 6], GB: [0, 6], PK: [0, 6], SA: [5, 6], US: [0, 6],
-};
 
 type ComparedDay = { date: string; first: string[]; second: string[] };
 
@@ -55,8 +52,8 @@ export async function compareCalendars(first: string, second: string, start: str
 
   if (unavailable.length) return { holidays, end, unavailable, shared: undefined, source: undefined };
 
-  const leftWeekend = weekendDays[first];
-  const rightWeekend = weekendDays[second];
+  const leftWeekend = countryRules[first]?.weekend;
+  const rightWeekend = countryRules[second]?.weekend;
   const shared = leftWeekend && rightWeekend ? days.find((day) => {
     const weekday = new Date(day.date + "T00:00:00Z").getUTCDay();
     return !day.first.length && !day.second.length && !leftWeekend.includes(weekday) && !rightWeekend.includes(weekday);

@@ -1,0 +1,64 @@
+name: Review calendar refresh
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/calendar-refresh.yml'
+      - 'scripts/generate-*.py'
+      - 'scripts/latest-calendar-requirements.py'
+      - 'scripts/*calendar*.mjs'
+      - 'scripts/requirements.txt'
+      - 'app/calendar-references.json'
+      - 'app/lib/supplemental-data.mjs'
+      - 'app/supplemental-calendars.json'
+      - 'app/holiday-index.json'
+      - 'public/holidays/**'
+      - 'data/calendar-releases.json'
+
+permissions:
+  contents: read
+
+jobs:
+  propose-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.19.0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - name: Prepare candidate Python dependency pins
+        env:
+          REFRESH_UPSTREAM: ${{ github.event_name != 'pull_request' }}
+        run: |
+          mkdir -p .cache/calendar-candidate/scripts
+          if [ "$REFRESH_UPSTREAM" = true ]; then
+            python scripts/latest-calendar-requirements.py > .cache/calendar-candidate/scripts/requirements.txt
+          else
+            cp scripts/requirements.txt .cache/calendar-candidate/scripts/
+          fi
+      - name: Install verified Python wheels
+        run: |
+          python -m pip install --only-binary :all: --require-hashes -r .cache/calendar-candidate/scripts/requirements.txt
+      - name: Regenerate and review
+        run: |
+          atlas_candidate='.cache/calendar-candidate'
+          read -r atlas_first atlas_last < <(node -p 'const years = require("./app/holiday-index.json").years; [years[0], years.at(-1)].join(" ")')
+          python scripts/generate-holidays.py "$atlas_first" "$atlas_last" --root "$atlas_candidate"
+          python scripts/generate-supplemental.py --root "$atlas_candidate"
+          cp app/calendar-references.json "$atlas_candidate/app/"
+          npm run data:review -- --candidate >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: calendar-candidate
+          path: .cache/calendar-candidate
+          include-hidden-files: true
+          if-no-files-found: error

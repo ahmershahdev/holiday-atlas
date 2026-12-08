@@ -1,5 +1,6 @@
 """Build the Australian state and exchange snapshots from Python Holidays."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -16,7 +17,9 @@ def entries(calendar, year, kind):
 
 
 def main():
-    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    root = parser.parse_args().root.resolve()
     years = json.loads((root / "app" / "holiday-index.json").read_text(encoding="utf-8"))["years"]
     regions = ("ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA")
     markets = ("XNYS", "XNAS", "XLON")

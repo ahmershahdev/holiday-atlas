@@ -20,13 +20,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("first_year", type=int)
     parser.add_argument("last_year", type=int)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     if not 1900 <= args.first_year <= args.last_year <= 2099:
         parser.error("Provide an ascending year range between 1900 and 2099.")
 
-    root = Path(__file__).resolve().parents[1]
+    root = args.root.resolve()
     output = root / "public" / "holidays"
     output.mkdir(parents=True, exist_ok=True)
+    (root / "app").mkdir(parents=True, exist_ok=True)
     years = list(range(args.first_year, args.last_year + 1))
     supported = holidays.list_supported_countries(include_aliases=False)
     countries = {
