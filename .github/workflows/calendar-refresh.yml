@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/calendar-refresh.yml'
       - 'scripts/generate-*.py'
+      - 'scripts/latest-calendar-requirements.py'
       - 'scripts/*calendar*.mjs'
       - 'scripts/requirements.txt'
       - 'app/calendar-references.json'
@@ -44,7 +45,9 @@ jobs:
           else
             cp scripts/requirements.txt .cache/calendar-candidate/scripts/
           fi
-      - run: python -m pip install --only-binary :all: --require-hashes -r .cache/calendar-candidate/scripts/requirements.txt
+      - name: Install verified Python wheels
+        run: |
+          python -m pip install --only-binary :all: --require-hashes -r .cache/calendar-candidate/scripts/requirements.txt
       - name: Regenerate and review
         run: |
           atlas_candidate='.cache/calendar-candidate'
