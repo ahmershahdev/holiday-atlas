@@ -1,27 +1,26 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { compareData, loadCalendarData, readJson, releasePath } from "./calendar-data.mjs";
 
 const { values } = parseArgs({ options: {
-  root: { type: "string", default: "." },
-  baseline: { type: "string" },
-  candidate: { type: "string" },
-  report: { type: "string" },
+  baseline: { type: "boolean" },
+  candidate: { type: "boolean" },
   release: { type: "string" },
   "allow-coverage-loss": { type: "boolean" },
 } });
-const root = resolve(values.root);
+const root = process.cwd();
 const published = await loadCalendarData(root);
 const releases = await readJson(root, releasePath);
 assert.equal(releases.at(-1)?.digest, published.digest, "Calendar data differs from the latest reviewed release");
 
 if (!values.candidate) {
-  assert.ok(!values.release && !values.report, "Provide --candidate to prepare a report or release");
+  assert.ok(!values.release, "Provide --candidate to prepare a release");
   if (values.baseline) {
-    const base = await loadCalendarData(values.baseline);
-    const baseHistory = await readJson(values.baseline, releasePath);
+    const baselineRoot = join(root, ".cache", "calendar-base");
+    const base = await loadCalendarData(baselineRoot);
+    const baseHistory = await readJson(baselineRoot, releasePath);
     assert.equal(baseHistory.at(-1)?.digest, base.digest, "The previous release does not match its snapshots");
     const report = compareData(base, published);
     if (report.baseline === report.candidate) {
@@ -35,15 +34,11 @@ if (!values.candidate) {
   console.log(`Reviewed data verified for ${published.coverage.size} calendar-years.`);
 } else {
   assert.ok(!values.baseline, "--baseline is for validating an already prepared release");
-  const candidateRoot = resolve(values.candidate);
-  assert.notEqual(candidateRoot, root, "Generate a candidate in a separate directory");
+  const candidateRoot = join(root, ".cache", "calendar-candidate");
   const candidate = await loadCalendarData(candidateRoot);
   const report = compareData(published, candidate);
   console.log(`${report.changes.length} date changes, ${report.addedCoverage.length} covered calendar-years added, ${report.lostCoverage.length} lost.`);
-  if (values.report) {
-    await mkdir(dirname(values.report), { recursive: true });
-    await writeFile(values.report, JSON.stringify(report, null, 2) + "\n", "utf8");
-  }
+  await writeFile(join(candidateRoot, "review.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
   if (values.release) {
     assert.match(values.release, /^\d{4}-\d{2}-\d{2}(?:-[a-z0-9]+)?$/);
     assert.ok(!releases.some(({ id }) => id === values.release), "Release ID already exists");

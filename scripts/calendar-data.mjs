@@ -31,7 +31,7 @@ export async function loadCalendarData(root) {
     readJson(root, "app/calendar-references.json"),
   ]);
   assert.ok(Array.isArray(years) && years.length && years.every((year, i) => Number.isInteger(year) && year >= 1900 && year <= 2099 && (!i || year === years[i - 1] + 1)), "Expected consecutive supported years");
-  const directory = Object.entries(countries).sort();
+  const directory = Object.entries(countries).sort(([left], [right]) => compareText(left, right));
   assert.ok(directory.length && directory.every(([code, number]) => /^[A-Z]{2}$/.test(code) && /^\d{3}$/.test(number)), "Invalid country index");
 
   const records = new Map();
@@ -92,7 +92,7 @@ export async function loadCalendarData(root) {
 }
 
 export function compareData(base, candidate) {
-  const keys = [...new Set([...base.records.keys(), ...candidate.records.keys()])].sort();
+  const keys = [...new Set([...base.records.keys(), ...candidate.records.keys()])].sort(compareText);
   const changes = keys.flatMap((key) => {
     const old = base.records.get(key);
     const current = candidate.records.get(key);
@@ -105,8 +105,8 @@ export function compareData(base, candidate) {
   return {
     baseline: base.digest,
     candidate: candidate.digest,
-    lostCoverage: [...base.coverage].filter((key) => !candidate.coverage.has(key)).sort(),
-    addedCoverage: [...candidate.coverage].filter((key) => !base.coverage.has(key)).sort(),
+    lostCoverage: [...base.coverage].filter((key) => !candidate.coverage.has(key)).sort(compareText),
+    addedCoverage: [...candidate.coverage].filter((key) => !base.coverage.has(key)).sort(compareText),
     changes,
   };
 }

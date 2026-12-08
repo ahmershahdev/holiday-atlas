@@ -5,7 +5,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 import { compareData, loadCalendarData, readJson, releasePath } from "./calendar-data.mjs";
@@ -13,12 +13,16 @@ import { compareData, loadCalendarData, readJson, releasePath } from "./calendar
 const run = promisify(execFile);
 
 test("candidate diff tracks changed names and catches lost country-year coverage", async (context) => {
-  const candidate = await mkdtemp(join(tmpdir(), "atlas-candidate-"));
-  context.after(() => rm(candidate, { recursive: true, force: true }));
-  await mkdir(join(candidate, "app"), { recursive: true });
+  const workspace = await mkdtemp(join(tmpdir(), "atlas-candidate-"));
+  const candidate = join(workspace, ".cache", "calendar-candidate");
+  context.after(() => rm(workspace, { recursive: true, force: true }));
+  await mkdir(join(workspace, "app"), { recursive: true });
   for (const file of ["holiday-index.json", "supplemental-calendars.json", "calendar-references.json"]) {
-    await cp(join("app", file), join(candidate, "app", file));
+    await cp(join("app", file), join(workspace, "app", file));
   }
+  await cp("data", join(workspace, "data"), { recursive: true });
+  await cp("public/holidays", join(workspace, "public", "holidays"), { recursive: true });
+  await cp(join(workspace, "app"), join(candidate, "app"), { recursive: true });
   await cp("public/holidays", join(candidate, "public", "holidays"), { recursive: true });
   const base = await loadCalendarData(".");
   assert.equal(compareData(base, await loadCalendarData(candidate)).changes.length, 0);
@@ -31,7 +35,8 @@ test("candidate diff tracks changed names and catches lost country-year coverage
   const report = compareData(base, await loadCalendarData(candidate));
   assert.deepEqual(report.lostCoverage, ["country:PK/2026"]);
   assert.ok(report.changes.some(({ calendar, date, after }) => calendar === "country:US" && date === "2026-12-25" && after[0].name.endsWith("(review fixture)")));
-  await assert.rejects(run(process.execPath, ["scripts/review-calendar-data.mjs", "--candidate", candidate, "--release", "2026-12-08-test"]), /Review lost coverage/);
+  const review = resolve("scripts/review-calendar-data.mjs");
+  await assert.rejects(run(process.execPath, [review, "--candidate", "--release", "2026-12-08-test"], { cwd: workspace }), /Review lost coverage/);
 
   snapshot["2026-02-30"] = { PK: ["Impossible date"] };
   await writeFile(file, JSON.stringify(snapshot));

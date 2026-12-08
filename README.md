@@ -94,16 +94,16 @@ flowchart LR
 The GitHub refresh workflow runs weekly and can run on demand. It checks Python Holidays for updates and uploads a candidate, the dependency pins used to build it, and an event-level review report. It leaves publication to a pull request. To prepare a candidate locally, run these commands in a Python virtual environment.
 
 ```sh
-python -m pip install -r scripts/requirements.txt
+python -m pip install --only-binary :all: --require-hashes -r scripts/requirements.txt
 python scripts/generate-holidays.py 2025 2028 --root .cache/calendar-candidate
 python scripts/generate-supplemental.py --root .cache/calendar-candidate
 cp app/calendar-references.json .cache/calendar-candidate/app/calendar-references.json
-npm run data:review -- --candidate .cache/calendar-candidate --report .cache/calendar-candidate/review.json
+npm run data:review -- --candidate
 ```
 
-Review the additions, removals, changed names and statuses, and any lost coverage. Include official references in the candidate before generating a release. After approval, prepare the release history with `npm run data:review -- --candidate .cache/calendar-candidate --release YYYY-MM-DD`. Copy the reviewed snapshots, index, references, dependency pins if updated, and `data/calendar-releases.json` from the candidate into the release PR. Use `--allow-coverage-loss` after confirming that a removal is intended. Rebuild after publishing so the app and exports use the same release.
+Review additions, removals, changed names and statuses, and any lost coverage in `.cache/calendar-candidate/review.json`. Include official references in the candidate before generating a release. After approval, prepare the release history with `npm run data:review -- --candidate --release YYYY-MM-DD`. Copy the reviewed snapshots, index, references, dependency pins if updated, and `data/calendar-releases.json` from the candidate into the release PR. Use `--allow-coverage-loss` after confirming that a removal is intended. Rebuild after publishing so the app and exports use the same release.
 
-To refresh a single year from [HolidayOps](https://github.com/ahmershahdev/holidayops), set `HOLIDAYOPS_URL` and, if required, `HOLIDAYOPS_API_KEY`, then run `node scripts/sync-holidayops.mjs 2028 .cache/calendar-candidate`. Start with a complete candidate folder. Allow enough API quota for one request per country and any language retries. The script replaces the candidate year’s snapshot after all requests succeed.
+To refresh a single year from [HolidayOps](https://github.com/ahmershahdev/holidayops), set `HOLIDAYOPS_URL` and, if required, `HOLIDAYOPS_API_KEY`, then run `node scripts/sync-holidayops.mjs 2028 --candidate`. Start with a complete candidate folder. Allow enough API quota for one request per country and any language retries. The script replaces the candidate year’s snapshot after all requests succeed.
 
 ### Run checks
 

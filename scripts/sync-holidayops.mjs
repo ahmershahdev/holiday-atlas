@@ -3,7 +3,10 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout } from "node:timers/promises";
 
-const root = process.argv[3] ? resolve(process.argv[3]) : fileURLToPath(new URL("../", import.meta.url));
+const projectRoot = fileURLToPath(new URL("../", import.meta.url));
+const option = process.argv[3];
+if (option && option !== "--candidate") throw new Error("Use --candidate to refresh .cache/calendar-candidate.");
+const root = option === "--candidate" ? resolve(projectRoot, ".cache", "calendar-candidate") : projectRoot;
 const index = JSON.parse(await readFile(resolve(root, "app/holiday-index.json"), "utf8"));
 const year = Number(process.argv[2]);
 const origin = process.env.HOLIDAYOPS_URL;

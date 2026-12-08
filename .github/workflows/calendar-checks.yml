@@ -32,8 +32,9 @@ jobs:
           ATLAS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if git cat-file -e "$ATLAS_BASE_SHA:data/calendar-releases.json" 2>/dev/null; then
-            git worktree add --detach "$RUNNER_TEMP/calendar-base" "$ATLAS_BASE_SHA"
-            npm run data:check -- --baseline "$RUNNER_TEMP/calendar-base"
+            mkdir -p .cache
+            git worktree add --detach .cache/calendar-base "$ATLAS_BASE_SHA"
+            npm run data:check -- --baseline
           fi
       - run: npm run build
       - name: Test the production server
