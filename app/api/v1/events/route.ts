@@ -35,5 +35,8 @@ export async function GET(request: Request) {
       headers: { ...headers, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="holiday-atlas-events.csv"' },
     });
   }
-  return Response.json({ start, end, release: latestCalendarRelease.id, events, coverage: results.map(({ calendar, unavailableYears }) => ({ calendar, unavailableYears })) }, { headers });
+  const coverage = results.map(({ calendar, unavailableYears, partialYears }) => ({
+    calendar, unavailableYears, ...(partialYears.length ? { partialYears } : {}),
+  }));
+  return Response.json({ start, end, release: latestCalendarRelease.id, events, coverage }, { headers });
 }

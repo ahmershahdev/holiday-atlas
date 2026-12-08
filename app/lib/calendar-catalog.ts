@@ -1,16 +1,21 @@
 import { countries, getAvailableCountryCodes, getHolidays, years } from "./calendars";
-import { countryRules } from "./country-working-rules";
+import { countryWeekend, defaultCountryZones } from "./country-working-rules";
+import { countryCoverageReference, isPartialCountryYear } from "./nationwide-coverage";
 import { holidaySource } from "./supplemental-data.mjs";
 import { markets, regions, supplementalEntries } from "./supplemental";
 
 export type WorkingRules = { zone: string; weekend: number[]; open: string; close: string };
-export type CalendarOption = { id: string; code: string; name: string; type: "country" | "region" | "market"; rules?: WorkingRules };
+export type CalendarOption = { id: string; code: string; name: string; type: "country" | "region" | "market"; rules?: WorkingRules; weekend?: number[] };
 
 export const calendarOptions: CalendarOption[] = [
-  ...countries.map(({ code, name }): CalendarOption => ({
-    id: `country:${code}`, code, name, type: "country",
-    rules: countryRules[code] && { ...countryRules[code], open: "09:00", close: "17:00" },
-  })),
+  ...countries.map(({ code, name }): CalendarOption => {
+    const weekend = countryWeekend(code);
+    const zone = defaultCountryZones[code];
+    return {
+      id: `country:${code}`, code, name, type: "country", weekend,
+      rules: zone ? { zone, weekend, open: "09:00", close: "17:00" } : undefined,
+    };
+  }),
   ...regions.map(({ code, name, zone }): CalendarOption => ({
     id: `region:${code}`, code, name, type: "region", rules: { zone, weekend: [0, 6], open: "09:00", close: "17:00" },
   })),
@@ -49,12 +54,16 @@ function earlyClose(name: string) {
 
 export async function calendarRange(calendar: CalendarOption, start: string, end: string) {
   const unavailableYears: number[] = [];
+  const partialYears: number[] = [];
   const events: CalendarEvent[] = [];
   for (const year of years) {
     if (year < Number(start.slice(0, 4)) || year > Number(end.slice(0, 4))) continue;
+    const partial = calendar.type === "country" && isPartialCountryYear(calendar.code, year);
+    if (partial) partialYears.push(year);
     const entries: CalendarEvent[] = calendar.type === "country"
       ? (await getHolidays(calendar.code, year)).map(({ date, name }) => ({
-        calendar: calendar.id, date, name, kind: "holiday", status: "bundled", source: holidaySource,
+        calendar: calendar.id, date, name, kind: "holiday", status: partial ? "estimated" : "bundled",
+        source: partial ? countryCoverageReference(calendar.code).source : holidaySource,
       }))
       : supplementalEntries(calendar.code, String(year)).map(({ date, name, kind, confirmed, source }) => ({
         calendar: calendar.id, date, name, kind, status: confirmed ? "confirmed" : "estimated", source,
@@ -63,5 +72,5 @@ export async function calendarRange(calendar: CalendarOption, start: string, end
     if (!entries.length) unavailableYears.push(year);
     events.push(...entries.filter(({ date }) => date >= start && date <= end));
   }
-  return { events, unavailableYears };
+  return { events, unavailableYears, partialYears };
 }

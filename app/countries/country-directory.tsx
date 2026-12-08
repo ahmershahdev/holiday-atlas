@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { calendarPath } from "../lib/calendar-path";
+import { isPartialCountryYear } from "../lib/nationwide-coverage";
 
 export default function CountryDirectory({ countries, years, defaultYear, unavailableByYear }: {
   countries: { code: string; name: string }[];
@@ -59,6 +60,7 @@ export default function CountryDirectory({ countries, years, defaultYear, unavai
                 <span>
                   {name}
                   {unavailable.has(code) && <small>Holiday data unavailable</small>}
+                  {isPartialCountryYear(code, year) && <small>Partial holiday data</small>}
                 </span>
               </Link>
             </li>

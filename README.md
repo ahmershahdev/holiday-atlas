@@ -28,7 +28,7 @@ Open [localhost:3000](http://localhost:3000).
 | Date explorer | Pick a date, share its URL, and center the globe on a holiday result. | `/?date=2026-08-14` |
 | Country index | Search by name or two-letter code and select a calendar year. | `/countries?year=2027` |
 | Annual calendars | Browse nationwide holidays and download all-day events as an iCalendar file. | `/countries/pk/2026` |
-| Calendar comparison | See holiday overlaps in a 30-day window and find the first shared working day where rules are available. | `/compare?first=us&second=gb&start=2026-12-25` |
+| Calendar comparison | See holiday overlaps and estimate the first shared working day in a 30-day window. | `/compare?first=us&second=gb&start=2026-12-25` |
 | Working-hour planner | Compare up to eight calendars using local hours, configured weekends, and UTC overlap. | `/planner` |
 | Saved calendars | Follow calendars in this browser, subscribe in a calendar app, and review unread release updates. | `/saved` |
 | Australian regions | Browse full-day public holidays for all eight states and territories. | `/regional?calendar=VIC&year=2026` |
@@ -44,18 +44,16 @@ Open [localhost:3000](http://localhost:3000).
 
 The directory lists **249 countries and territories**. The bundled snapshots contain holiday entries for:
 
-| Year | Countries and territories with entries |
-| --- | ---: |
-| 2025 | 245 |
-| 2026 | 245 |
-| 2027 | 245 |
-| 2028 | 244 |
+| Years | Countries and territories with entries | Partial calendars included |
+| --- | ---: | --- |
+| 2025–2027 | 245 of 249 each year | None |
+| 2028–2030 | 245 of 249 each year | Sri Lanka |
 
-The directory and each affected annual page flag years with unavailable data. Downloads are available for years with entries. The comparison page flags gaps in the selected window, and the bundled working-day calculation requires holiday data for both countries.
+The directory and annual pages flag unavailable and partial years. Bouvet Island, Heard Island and McDonald Islands, the British Indian Ocean Territory, and Ukraine have no bundled nationwide holiday calendar. Sri Lanka’s 2028–2030 data contains five recurring fixed dates estimated from the official 2027 calendar. Check the selected year’s official calendar for Poya days, other movable holidays, and changes. [Coverage references](app/nationwide-references.json)
 
-The bundled working-day rules cover Australia, Pakistan, Saudi Arabia, the United Kingdom, and the United States. An optional HolidayOps instance can supply working-day rules for additional countries.
+The app ships weekend defaults for all 249 entries, using Unicode CLDR 49 territory rules and its global fallback. Bangladesh uses its published government weekend. The comparison estimates working days where the bundled holiday coverage for both countries is available and marked as non-partial. Employer and local schedules can vary. A configured HolidayOps instance can supply a comparison result. [Unicode CLDR](https://www.unicode.org/reports/tr35/49/tr35-dates.html#Week_Data) · [Bangladesh High Commission](https://www.bdhckl.gov.bd/111-5/) · [Unicode license](docs/UNICODE-LICENSE.txt)
 
-The working-hour planner uses the selected calendars’ local time zones and same-day working hours. Verify the suggested zone and hours for your location, particularly when a country spans several time zones. The planner applies exchange early closes and shows UTC dates and hours. A missing calendar-year or a missing early-close time renders the affected overlap as unavailable.
+The working-hour planner uses the selected calendars’ local time zones and same-day working hours. Verify the suggested zone, hours, and weekends for your location. The planner applies exchange early closes and shows UTC dates and hours. Partial or missing holiday data and unknown early-close times render the affected overlap unavailable.
 
 Regional and exchange calendars mark dates **Confirmed** when they match a reviewed published source and **Estimated** when they come from calendar rules alone. Each row links to its source. Regional coverage focuses on full-day statewide and territory-wide holidays. Exchange calendars show early-close times in the market’s local time.
 
@@ -104,13 +102,15 @@ The GitHub refresh workflow runs weekly and can run on demand. It checks Python 
 
 ```sh
 python -m pip install --only-binary :all: --require-hashes -r scripts/requirements.txt
-python scripts/generate-holidays.py 2025 2028 --root .cache/calendar-candidate
+python scripts/generate-holidays.py 2025 2030 --root .cache/calendar-candidate
 python scripts/generate-supplemental.py --root .cache/calendar-candidate
 cp app/calendar-references.json .cache/calendar-candidate/app/calendar-references.json
 npm run data:review -- --candidate
 ```
 
 Review additions, removals, changed names and statuses, and any lost coverage in `.cache/calendar-candidate/review.json`. Include official references in the candidate before generating a release. After approval, prepare the release history with `npm run data:review -- --candidate --release YYYY-MM-DD`. Copy the reviewed snapshots, index, references, dependency pins if updated, and `data/calendar-releases.json` from the candidate into the release PR. Use `--allow-coverage-loss` after confirming that a removal is intended. Rebuild after publishing so the app and exports use the same release.
+
+The weekly refresh preserves published years and targets four years beyond the current UTC year, up to 2099. It produces a candidate artifact and coverage diff. Review and merge a data release PR to publish the refreshed range. Official schedules may replace estimates in a later release.
 
 To refresh a single year from [HolidayOps](https://github.com/ahmershahdev/holidayops), set `HOLIDAYOPS_URL` and, if required, `HOLIDAYOPS_API_KEY`, then run `node scripts/sync-holidayops.mjs 2028 --candidate`. Start with a complete candidate folder. Allow enough API quota for one request per country and any language retries. The script replaces the candidate year’s snapshot after all requests succeed.
 
@@ -125,6 +125,8 @@ npm start
 
 In a second terminal, run `npm run test:smoke`. Set `ATLAS_TEST_URL` if the running server uses a different origin. The suite checks the date API, comparisons, annual downloads, supplemental calendars, coverage gaps, and discovery endpoints.
 
+Run `npx playwright install chromium` once, then `npm run test:browser` after the production build. Playwright starts its own local server. The suite exercises WebGL globe controls, date navigation and copying, mobile directory filters, saved calendar subscriptions and unread updates, and the working-hour planner. GitHub Actions runs the browser suite alongside the data checks and smoke tests.
+
 ### API and exports
 
 | Endpoint | Response |
@@ -132,7 +134,7 @@ In a second terminal, run `npm run test:smoke`. Set `ATLAS_TEST_URL` if the runn
 | `GET /api/holidays?date=2026-08-14` | JSON object keyed by two-letter country codes, with an array of holiday names per code. Invalid dates and dates outside the supported range return `400`. |
 | `GET /countries/pk/2026/calendar.ics` | An iCalendar download for a country-year with entries. Unknown or unavailable calendars return `404`. |
 | `GET /holidays/2026.json` | The complete date-indexed snapshot for the selected year. |
-| `GET /api/v1/calendars` | Calendar IDs, supported dates, default working rules where available, and the latest release ID. |
+| `GET /api/v1/calendars` | Calendar IDs, supported dates, country weekend defaults, working-hour presets where available, and the latest release ID. |
 | `GET /api/v1/events?calendar=market%3AXNAS&start=2026-12-24&end=2026-12-25` | Calendar events and coverage for up to 366 days. Repeat `calendar` for up to 12 calendars. Add `format=csv` to download the event rows. |
 | `GET /api/v1/changes?calendar=market%3AXNAS&since=2026-12-06` | Published additions, removals, and updates after a known release ID. The calendar filter and `since` are optional. |
 | `GET /api/v1/feeds/region%3AVIC` | Live iCalendar subscription for one calendar, with conditional HTTP requests. |
@@ -141,7 +143,7 @@ In a second terminal, run `npm run test:smoke`. Set `ATLAS_TEST_URL` if the runn
 
 Saved calendars and read status are stored in the current browser. Open **Saved calendars** to check updates, or copy a feed URL into a calendar app that supports URL subscriptions. Each calendar app controls its refresh interval.
 
-Use the events API’s `coverage[].unavailableYears` field to identify missing years in a requested range. The [API and feed guide](https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds) includes request examples, event statuses, and feed behavior.
+The JSON events response reports missing years in `coverage[].unavailableYears` and lists partial years in `coverage[].partialYears` when applicable. Partial holiday events use the `estimated` status. The API and feed guide includes request examples and feed behavior. [API and feed guide](https://github.com/ahmershahdev/holiday-atlas/wiki/API-and-feeds)
 
 To notify an integration after a reviewed release, set `ATLAS_WEBHOOK_URL` and `ATLAS_WEBHOOK_SECRET`, then run `npm run data:notify -- YYYY-MM-DD`. The delivery uses `POST` with an `event` and `release` in the JSON body. Verify `X-Atlas-Signature` using HMAC-SHA256 over `X-Atlas-Timestamp` followed by `.` and the raw request body. Reject stale timestamps and use `X-Atlas-Delivery` to deduplicate retries. A retry for the same release uses the same delivery ID.
 

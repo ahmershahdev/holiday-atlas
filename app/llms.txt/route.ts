@@ -14,6 +14,7 @@ export function GET() {
     "> Holiday Atlas maps public holidays, regional observances, and exchange closures. It provides a shared working-hour planner, iCalendar feeds, and a versioned calendar API.",
     "",
     `The bundled date range is ${firstDate} through ${lastDate}. Current calendar data release is ${latestCalendarRelease.id}. Coverage varies by calendar and year.`,
+    "The events API reports unavailable and partial calendar-years. Working-day estimates use bundled holidays and default weekends.",
     "",
     "## Explore",
     "",

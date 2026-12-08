@@ -21,7 +21,7 @@ Pick a date to see where a public holiday is observed. Use **Copy date link** to
 
 ## Find a country calendar
 
-The country index lists **249 countries and territories** for **2025–2028**. Search by name or two-letter code and choose a year. The index flags years whose holiday data is unavailable. Annual pages with entries include an `.ics` download for importing all-day holidays into a calendar app. Share the index year with a URL such as `/countries?year=2027`.
+The country index lists **249 countries and territories** for **2025–2030**. Search by name or two-letter code and choose a year. The index flags partial and unavailable holiday data. Annual pages with entries include an `.ics` download for importing all-day holidays into a calendar app. Share the index year with a URL such as `/countries?year=2027`.
 
 ![Country index with the themed calendar year menu open](https://raw.githubusercontent.com/ahmershahdev/holiday-atlas/main/docs/images/country-index.webp)
 

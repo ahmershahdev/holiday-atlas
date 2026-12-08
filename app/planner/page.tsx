@@ -47,7 +47,7 @@ export default async function Planner({ searchParams }: { searchParams: Promise<
     <main id="main-content" className="internal-page">
       <header className="page-intro">
         <h1>Working-hour planner</h1>
-        <p>Find shared working hours across up to eight calendars over 30 days. Enter each calendar’s local hours. Results use UTC.</p>
+        <p>Find shared working hours across up to eight calendars over 30 days. Check each calendar’s default weekends, then set the local time zone and hours. Results use UTC.</p>
       </header>
       <PlannerForm calendars={calendarOptions} timeZones={timeZones} initial={initial.length ? initial : defaults} start={start} end={end} firstDate={firstDate} lastDate={lastDate} limit={plannerLimit} />
       {submitted && !valid && <p className="results-empty" role="alert">Choose a valid date range and a time zone for each unique calendar. Closing times must be later than opening times.</p>}

@@ -50,14 +50,20 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
           <section className="comparison-summary" aria-labelledby="working-day-title">
             <h2 id="working-day-title">First shared working day</h2>
             {comparison.shared ? <p><time dateTime={comparison.shared}>{formatDate(comparison.shared)}</time></p> :
-              <p>{comparison.source ? "No shared working day in this date range." : "Working-day rules are unavailable for this pair."}</p>}
-            {comparison.source && <p className="comparison-source">{comparison.source} · Nationwide holidays and standard working days</p>}
+              <p>{comparison.source ? "No shared working day in this date range." : "A working-day estimate requires holiday coverage for both countries."}</p>}
+            {comparison.source === "HolidayOps" && <p className="comparison-source">Working days provided by HolidayOps.</p>}
+            {comparison.source === "estimate" && <p className="comparison-source">Estimated from bundled nationwide holidays and default weekends based on Unicode CLDR. Local and employer schedules can vary.</p>}
           </section>
           <h2 className="planner-title">Public holidays</h2>
           <p className="comparison-source">{formatDate(start)} – {formatDate(comparison.end)}</p>
           {comparison.unavailable.map(({ code, years }) => (
             <p className="comparison-source" key={code}>
               Holiday data is unavailable for {code === first.code ? first.name : second.name} in {years.join(", ")}.
+            </p>
+          ))}
+          {comparison.partial.map(({ code, years }) => (
+            <p className="comparison-source" key={code}>
+              Holiday data is partial for {code === first.code ? first.name : second.name} in {years.join(", ")}. The listed dates are estimates.
             </p>
           ))}
           {comparison.holidays.length ? (

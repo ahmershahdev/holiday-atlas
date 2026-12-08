@@ -9,7 +9,7 @@ const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const groups = { country: "Countries and territories", region: "Australian regions", market: "Exchanges" } as const;
 
 function withDefaults(calendar: CalendarOption): PlannerRow {
-  return { id: calendar.id, ...(calendar.rules ?? { zone: "", open: "09:00", close: "17:00", weekend: [] }) };
+  return { id: calendar.id, ...(calendar.rules ?? { zone: "", open: "09:00", close: "17:00", weekend: calendar.weekend ?? [] }) };
 }
 
 export default function PlannerForm({ calendars, timeZones, initial, start, end, firstDate, lastDate, limit }: {
@@ -63,7 +63,7 @@ export default function PlannerForm({ calendars, timeZones, initial, start, end,
               <label>Closes <input name="close" type="time" value={row.close} required onChange={(event) => update(index, { close: event.target.value })} /></label>
             </div>
             <fieldset className="calendar-tool-weekend">
-              <legend>{selected?.rules || row.zone ? "Weekend days" : "Set weekend days for this calendar"}</legend>
+              <legend>Weekend days</legend>
               {days.map((label, day) => (
                 <label key={label}><input type="checkbox" name={`weekend-${index}`} value={day} checked={row.weekend.includes(day)} onChange={(event) => {
                   const weekend = event.target.checked ? [...row.weekend, day] : row.weekend.filter((selectedDay) => selectedDay !== day);

@@ -1,0 +1,42 @@
+{
+  "weekendStart": {
+    "001": "sat",
+    "AF": "thu",
+    "BH": "fri",
+    "DZ": "fri",
+    "EG": "fri",
+    "IL": "fri",
+    "IN": "sun",
+    "IQ": "fri",
+    "IR": "fri",
+    "JO": "fri",
+    "KW": "fri",
+    "LY": "fri",
+    "OM": "fri",
+    "QA": "fri",
+    "SA": "fri",
+    "SD": "fri",
+    "SY": "fri",
+    "UG": "sun",
+    "YE": "fri"
+  },
+  "weekendEnd": {
+    "001": "sun",
+    "AF": "fri",
+    "BH": "sat",
+    "DZ": "sat",
+    "EG": "sat",
+    "IL": "sat",
+    "IQ": "sat",
+    "IR": "fri",
+    "JO": "sat",
+    "KW": "sat",
+    "LY": "sat",
+    "OM": "sat",
+    "QA": "sat",
+    "SA": "sat",
+    "SD": "sat",
+    "SY": "sat",
+    "YE": "sat"
+  }
+}

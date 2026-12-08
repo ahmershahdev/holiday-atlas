@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { calendarPath } from "../../../lib/calendar-path";
 import { allCalendarParams, calendarParams, getHolidays, years } from "../../../lib/calendars";
+import { countryCoverageReference, isPartialCountryYear } from "../../../lib/nationwide-coverage";
 import { siteUrl } from "../../../lib/site";
 import { breadcrumbList, pageMetadata } from "../../../lib/seo";
 import JsonLd from "../../../json-ld";
@@ -20,11 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = calendarParams(code, year);
   if (!item) return {};
   const hasHolidays = (await getHolidays(item.country.code, item.year)).length > 0;
+  const partial = isPartialCountryYear(item.country.code, item.year);
+  const description = partial ? `Browse a partial calendar of estimated public holidays in ${item.country.name} for ${year}.`
+    : `Browse the ${year} calendar of nationwide public holidays in ${item.country.name}.`;
 
   return {
     ...pageMetadata(
       `${item.country.name} Public Holidays ${year} | Holiday Atlas`,
-      hasHolidays ? `Browse the ${year} calendar of nationwide public holidays in ${item.country.name}.`
+      hasHolidays ? description
         : `Nationwide public holiday data is unavailable for ${item.country.name} in ${year}.`,
       calendarPath(code, year),
     ),
@@ -38,6 +42,8 @@ export default async function CountryCalendar({ params }: Props) {
   if (!item) notFound();
   const { country } = item;
   const holidays = await getHolidays(country.code, item.year);
+  const partial = isPartialCountryYear(country.code, item.year);
+  const reference = countryCoverageReference(country.code);
   const pathname = calendarPath(code, year);
   const url = new URL(pathname, siteUrl).href;
   const pageName = `${country.name} public holidays ${year}`;
@@ -47,7 +53,7 @@ export default async function CountryCalendar({ params }: Props) {
       { name: "Country index", path: "/countries" },
       { name: pageName, path: pathname },
     ]),
-    ...holidays.map(({ date, name }, index) => ({
+    ...(partial ? [] : holidays).map(({ date, name }, index) => ({
       "@type": "Event",
       "@id": `${url}#holiday-${index + 1}`,
       name,
@@ -78,6 +84,7 @@ export default async function CountryCalendar({ params }: Props) {
         <Link className="text-action" href={`/saved?calendar=country%3A${country.code}`}>Follow calendar</Link>
         {code === "au" && <Link className="text-action" href={`/regional?year=${year}`}>Australian state and territory holidays</Link>}
       </div>
+      {partial && <p className="results-empty">Partial holiday data. {reference.note} <a className="inline-source" href={reference.source}>Official reference</a></p>}
       {holidays.length > 0 ? (
           <ul className="annual-holidays" aria-label={`${year} public holidays`}>
             {holidays.map(({ date, name }, index) => (
@@ -87,7 +94,7 @@ export default async function CountryCalendar({ params }: Props) {
               </li>
             ))}
           </ul>
-      ) : <p className="results-empty">Nationwide public holiday data is unavailable for {year}. Try another year or check an official calendar.</p>}
+      ) : <p className="results-empty">Nationwide public holiday data is unavailable for {year}. {reference ? <>{reference.note} <a className="inline-source" href={reference.source}>Official reference</a></> : "Try another year or check an official calendar."}</p>}
     </main>
   );
 }

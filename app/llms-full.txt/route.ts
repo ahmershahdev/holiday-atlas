@@ -2,6 +2,7 @@ import { calendarPath } from "../lib/calendar-path";
 import { countries, getAvailableCountryCodes, getHolidays, years } from "../lib/calendars";
 import { latestCalendarRelease } from "../lib/calendar-releases";
 import { firstDate, lastDate } from "../lib/dates";
+import { countryCoverageReference, isPartialCountryYear } from "../lib/nationwide-coverage";
 import { apiResources, documentationResources, publicTools, resourceLinks } from "../lib/public-discovery";
 import { siteUrl } from "../lib/site";
 import { getStory } from "../lib/story";
@@ -38,11 +39,16 @@ export async function GET() {
     Promise.all(countries.flatMap(({ code, name }) => years.map(async (year) => {
       const holidays = await getHolidays(code, year);
       const url = new URL(calendarPath(code, year), siteUrl).href;
+      const partial = isPartialCountryYear(code, year);
+      const reference = countryCoverageReference(code);
       const entries = holidays.length
         ? [`iCalendar: ${url}/calendar.ics`, "", ...holidays.map(({ date, name }) => `- ${date}: ${singleLine(name)}`)]
         : ["", "Nationwide public holiday data is unavailable for this year."];
       return [
-        `### ${name} (${code}) — ${year}`, "", `Calendar: ${url}`, ...entries, "",
+        `### ${name} (${code}) — ${year}`, "", `Calendar: ${url}`,
+        ...(partial ? ["", `Partial holiday data (estimated). ${reference.note}`, `Official reference: ${reference.source}`, ""] : []),
+        ...entries,
+        ...(!holidays.length && reference ? [reference.note, `Official reference: ${reference.source}`] : []), "",
       ].join("\n");
     }))),
   ]);
@@ -58,15 +64,15 @@ export async function GET() {
     "",
     ...resourceLinks(publicTools),
     "",
-    "Planner results use UTC. Set each calendar’s working hours in its local time zone. The planner applies known exchange early-close times and flags missing data when it cannot determine the overlap. Saved calendars and read status are stored in the browser.",
+    "Working-day estimates use bundled holidays and weekend defaults based on Unicode CLDR. Local and employer schedules can vary. Planner results use UTC and flag partial or missing coverage when they cannot determine the overlap. Saved calendars and read status are stored in the browser.",
     "",
     "## API and subscriptions",
     "",
     ...resourceLinks(apiResources),
     "",
     "- Use calendar IDs from the catalog, such as `country:PK`, `region:VIC`, and `market:XNAS`. The events API accepts up to 12 distinct calendars and 366 days, with inclusive `start` and `end` dates in `YYYY-MM-DD` format.",
-    "- Event kinds are `holiday`, `closed`, and `early`. Nationwide rows use `bundled` status. Regional and exchange rows use `confirmed` or `estimated`. An early event can carry `closeTime` in local exchange time.",
-    "- Read `coverage[].unavailableYears` in the JSON events response to identify missing years. CSV contains the event rows. The release endpoint accepts an optional `since` release ID and one or more `calendar` filters.",
+    "- Event kinds are `holiday`, `closed`, and `early`. Nationwide rows use `bundled` status or `estimated` for partial calendars. Regional and exchange rows use `confirmed` or `estimated`. An early event can carry `closeTime` in local exchange time.",
+    "- Read `coverage[].unavailableYears` and the optional `coverage[].partialYears` in JSON for gaps. CSV contains the event rows. The release endpoint accepts an optional `since` release ID and one or more `calendar` filters.",
     "- Annual `.ics` downloads contain one country-year. Subscription feeds include all available years for one calendar, with timed entries for early closes where the time is available. Feeds support `ETag` and `If-None-Match`.",
     "",
     ...resourceLinks(documentationResources),

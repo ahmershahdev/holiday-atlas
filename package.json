@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:smoke": "node --test scripts/smoke.test.mjs",
+    "test:browser": "playwright test",
     "test:data": "node --test scripts/calendar-data.test.mjs",
     "data:check": "node scripts/review-calendar-data.mjs",
     "data:review": "node scripts/review-calendar-data.mjs",
@@ -32,6 +33,7 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@types/d3-geo": "^3.1.1",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

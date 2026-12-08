@@ -57,6 +57,6 @@ export function renderIcs(title: string, entries: ICalendarEvent[], now = new Da
   ].map(foldLine).join("\r\n") + "\r\n";
 }
 
-export function calendarIcs(country: { code: string; name: string }, year: number, holidays: Holiday[], now = new Date()) {
-  return renderIcs(`${country.name} public holidays ${year}`, holidays.map((holiday) => ({ ...holiday, key: country.code })), now);
+export function calendarIcs(country: { code: string; name: string }, year: number, holidays: Holiday[], now = new Date(), description?: string) {
+  return renderIcs(`${country.name} public holidays ${year}`, holidays.map((holiday) => ({ ...holiday, key: country.code, description })), now);
 }

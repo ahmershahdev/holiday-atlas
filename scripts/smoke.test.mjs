@@ -10,6 +10,11 @@ async function page(pathname) {
   return response.text();
 }
 
+async function firstYearPastHorizon() {
+  const { lastDate } = await (await request("/api/v1/calendars")).json();
+  return Number(lastDate.slice(0, 4)) + 1;
+}
+
 function calendarRow(html, date) {
   const row = [...html.matchAll(/<tr\b[^>]*>.*?<\/tr>/gs)].find(([line]) => line.includes(`dateTime="${date}"`));
   assert.ok(row, `Expected a calendar row for ${date}`);
@@ -21,10 +26,11 @@ test("date results match the holiday snapshot and validate the requested day", a
   assert.equal(data.status, 200);
   assert.match(data.headers.get("cache-control"), /max-age=300/);
   assert.deepEqual((await data.json()).PK, ["Independence Day"]);
-  for (const value of ["2026-02-30", "2025-02-29", "2029-01-01", "2026-8-14"]) {
+  for (const value of ["2026-02-30", "2025-02-29", `${await firstYearPastHorizon()}-01-01`, "2026-8-14"]) {
     assert.equal((await request(`/api/holidays?date=${value}`)).status, 400);
   }
   assert.equal((await request("/api/holidays?date=2028-02-29")).status, 200);
+  assert.deepEqual((await (await request("/api/holidays?date=2030-08-14")).json()).PK, ["Independence Day"]);
   const home = await page("/");
   assert.match(home, /id="holiday-date"[^>]*value="\d{4}-\d{2}-\d{2}"/);
   assert.doesNotMatch(home, /Loading public holidays/);
@@ -37,10 +43,12 @@ test("comparison handles different weekends, coverage limits, and overlapping ho
   assert.match(pakistanSaudi, /Independence Day/);
   const christmas = await page("/compare?first=us&second=gb&start=2026-12-25");
   assert.match(christmas, /Both observe a holiday/);
-  const unknown = await page("/compare?first=mx&second=pk&start=2028-12-31");
-  assert.match(unknown, /Working-day rules are unavailable for this pair/);
+  const shared = await page("/compare?first=bd&second=pk&start=2026-08-14");
+  assert.match(shared, /<time dateTime="2026-08-17">/);
+  assert.match(shared, /Unicode CLDR/);
   const crossYear = (await page("/compare?first=lk&second=us&start=2027-12-20")).replaceAll("<!-- -->", "");
-  assert.match(crossYear, /Holiday data is unavailable for Sri Lanka in 2028\./);
+  assert.match(crossYear, /Holiday data is partial for Sri Lanka in 2028\./);
+  assert.match(crossYear, /A working-day estimate requires holiday coverage for both countries/);
   assert.doesNotMatch(crossYear, /Holiday data is unavailable for United States/);
   assert.match(crossYear, /Christmas Day/);
   const same = await page("/compare?first=pk&second=pk&start=2026-08-14");
@@ -62,7 +70,8 @@ test("annual calendars export valid all-day iCalendar events with stable IDs", a
   assert.ok(uids?.length > 0);
   assert.equal(new Set(uids).size, uids.length);
   assert.deepEqual((await page("/countries/pk/2026/calendar.ics")).match(/^UID:.*$/gm), uids);
-  assert.equal((await request("/countries/pk/2029/calendar.ics")).status, 404);
+  assert.match(await page("/countries/pk/2030/calendar.ics"), /DTSTART;VALUE=DATE:20300814/);
+  assert.equal((await request(`/countries/pk/${await firstYearPastHorizon()}/calendar.ics`)).status, 404);
   assert.equal((await request("/countries/xx/2026/calendar.ics")).status, 404);
 });
 
@@ -97,14 +106,17 @@ test("regional and market views show real differences, date status, and sources"
 });
 
 test("country-years with unavailable data stay readable without publishing an empty export", async () => {
-  const empty = (await page("/countries/lk/2028")).replaceAll("<!-- -->", "");
+  const empty = (await page("/countries/ua/2028")).replaceAll("<!-- -->", "");
   assert.match(empty, /Nationwide public holiday data is unavailable for 2028/);
   assert.match(empty, /<meta name="robots" content="noindex, follow"/);
   assert.doesNotMatch(empty, /Download calendar \(\.ics\)/);
-  const download = await request("/countries/lk/2028/calendar.ics");
+  assert.match(empty, /zakon\.rada\.gov\.ua/);
+  const download = await request("/countries/ua/2028/calendar.ics");
   assert.equal(download.status, 404);
   assert.match(await download.text(), /Holiday data is unavailable/);
   assert.match(await page("/countries/lk/2027"), /Download calendar \(\.ics\)/);
+  assert.match(await page("/countries/lk/2028"), /Partial holiday data/);
+  assert.match(await page("/countries/lk/2028/calendar.ics"), /DESCRIPTION:This calendar contains recurring fixed dates/);
 });
 
 test("new pages are discoverable and country directory URLs still work", async () => {
@@ -114,7 +126,8 @@ test("new pages are discoverable and country directory URLs still work", async (
   assert.ok(sitemapOrigin);
   assert.ok((await page("/robots.txt")).includes(`Sitemap: ${sitemapOrigin}/sitemap.xml`));
   assert.ok(sitemap.includes("/countries/lk/2027</loc>"));
-  assert.ok(!sitemap.includes("/countries/lk/2028</loc>"));
+  assert.ok(sitemap.includes("/countries/lk/2028</loc>"));
+  assert.ok(!sitemap.includes("/countries/ua/2028</loc>"));
   const directory = await page("/countries?year=2027");
   assert.match(directory, /id="calendar-year"/);
   assert.match(directory, /rel="canonical" href="https?:\/\/[^"]+\/countries"/);
@@ -139,8 +152,9 @@ test("text exports include planning tools and the new calendar data", async () =
   const covered = new Set(Object.values(snapshot2028).flatMap((dates) => Object.keys(dates)));
   assert.ok(full.includes(`2028 — ${covered.size} countries and territories with entries`));
   assert.match(full, /\/countries\/pk\/2026\/calendar\.ics/);
-  assert.match(full, /\/countries\/lk\/2028\n\nNationwide public holiday data is unavailable for this year\./);
-  assert.doesNotMatch(full, /\/countries\/lk\/2028\/calendar\.ics/);
+  assert.match(full, /\/countries\/lk\/2028\n\nPartial holiday data \(estimated\)\./);
+  assert.match(full, /\/countries\/lk\/2028\/calendar\.ics/);
+  assert.match(full, /\/countries\/ua\/2028\n\nNationwide public holiday data is unavailable for this year\./);
   assert.match(full, /Melbourne Cup Day \(Public holiday, Confirmed\)/);
   assert.match(full, /Early close, Confirmed/);
   assert.match(full, /Early close, Estimated\) — https:\/\/github\.com\/vacanza\/holidays/);
@@ -150,6 +164,9 @@ test("the versioned API provides calendar, range, CSV, and release history respo
   const catalog = await (await request("/api/v1/calendars")).json();
   assert.ok(catalog.calendars.some(({ id }) => id === "market:XNAS"));
   assert.ok(catalog.calendars.some(({ id }) => id === "country:LK"));
+  for (const [code, weekend] of [["BD", [5, 6]], ["IR", [5]], ["IN", [0]], ["MX", [0, 6]]]) {
+    assert.deepEqual(catalog.calendars.find(({ id }) => id === `country:${code}`).weekend, weekend);
+  }
   const selection = "start=2026-12-24&end=2026-12-25&calendar=market%3AXNAS&calendar=region%3AVIC";
   const response = await request(`/api/v1/events?${selection}`);
   assert.equal(response.status, 200);
@@ -159,8 +176,9 @@ test("the versioned API provides calendar, range, CSV, and release history respo
   const csv = await request(`/api/v1/events?${selection}&format=csv`);
   assert.match(csv.headers.get("content-type"), /text\/csv/);
   assert.match(await csv.text(), /"market:XNAS","2026-12-24","early".*"13:00"/);
-  const gap = await (await request("/api/v1/events?start=2028-01-01&end=2028-01-01&calendar=country%3ALK")).json();
-  assert.deepEqual(gap.coverage, [{ calendar: "country:LK", unavailableYears: [2028] }]);
+  const gap = await (await request("/api/v1/events?start=2028-02-04&end=2028-02-04&calendar=country%3ALK&calendar=country%3AUA")).json();
+  assert.deepEqual(gap.coverage, [{ calendar: "country:LK", unavailableYears: [], partialYears: [2028] }, { calendar: "country:UA", unavailableYears: [2028] }]);
+  assert.deepEqual(gap.events.map(({ name, status }) => ({ name, status })), [{ name: "Independence Day", status: "estimated" }]);
   assert.equal((await request("/api/v1/events?start=2026-01-01&end=2028-01-01&calendar=country%3APK")).status, 400);
   assert.equal((await request("/api/v1/events?start=2026-01-01&end=2026-01-01&calendar=unknown")).status, 400);
   const changes = await (await request("/api/v1/changes?calendar=market%3AXNAS&since=2026-12-06")).json();
@@ -179,6 +197,8 @@ test("subscription feeds keep all-day holidays, use UTC for early closes, and su
   assert.equal(cached.status, 304);
   const country = await page("/api/v1/feeds/country%3APK");
   assert.match(country, /DTSTART;VALUE=DATE:20260814/);
+  const partial = await page("/api/v1/feeds/country%3ALK");
+  assert.match(partial, /DTSTART;VALUE=DATE:20280204\r\nDTEND;VALUE=DATE:20280205\r\nSUMMARY:Independence Day\r\nDESCRIPTION:Public holiday \(estimated\)/);
   assert.equal((await request("/api/v1/feeds/country%3ABV")).status, 404);
 });
 
@@ -205,6 +225,6 @@ test("the working-hour planner applies market early closes, daylight saving, and
   assert.match(summer, /<td>13:30–15:30<\/td>/);
   const missing = calendarRow(await page(planQuery("2028-01-04", [nyse, sriLanka])), "2028-01-04");
   assert.match(missing, /<td>Unavailable<\/td>/);
-  assert.match(missing, /Holiday data unavailable/);
+  assert.match(missing, /Holiday coverage is partial/);
   assert.match(await page(planQuery("2026-07-06", [{ ...london, zone: "UTC" }])), /role="alert"/);
 });
