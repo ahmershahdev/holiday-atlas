@@ -13,7 +13,7 @@ export function GET() {
     "## Explore",
     "",
     `- [Holiday Atlas](${url("/")}): Share a date, focus the globe on a holiday result, and read why calendars differ.`,
-    `- [Country index](${url("/countries")}): Browse yearly calendars with annual iCalendar downloads.`,
+    `- [Country index](${url("/countries")}): Browse yearly calendars and download iCalendar files for years with holiday data.`,
     `- [Country comparison](${url("/compare")}): Show overlapping holidays and the first shared working day where available.`,
     `- [Australian regional holidays](${url("/regional")}): Browse statewide and territory-wide holidays.`,
     `- [Exchange calendars](${url("/markets")}): Browse full closures and early closes for NYSE, Nasdaq, and the London Stock Exchange.`,

@@ -53,6 +53,11 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
           </section>
           <h2 className="planner-title">Public holidays</h2>
           <p className="comparison-source">{formatDate(start)} – {formatDate(comparison.end)}</p>
+          {comparison.unavailable.map(({ code, years }) => (
+            <p className="comparison-source" key={code}>
+              Holiday data is unavailable for {code === first.code ? first.name : second.name} in {years.join(", ")}.
+            </p>
+          ))}
           {comparison.holidays.length ? (
             <div className="planner-table-wrap">
               <table className="planner-table">
@@ -68,7 +73,7 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
                 </tbody>
               </table>
             </div>
-          ) : <p className="results-empty">Neither calendar has a public holiday in this date range.</p>}
+          ) : <p className="results-empty">The available calendars have no recorded public holidays in this date range.</p>}
         </>
       )}
     </main>

@@ -19,12 +19,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code, year } = await params;
   const item = calendarParams(code, year);
   if (!item) return {};
+  const hasHolidays = (await getHolidays(item.country.code, item.year)).length > 0;
 
-  return pageMetadata(
-    `${item.country.name} Public Holidays ${year} | Holiday Atlas`,
-    `Browse the ${year} calendar of nationwide public holidays in ${item.country.name}.`,
-    calendarPath(code, year),
-  );
+  return {
+    ...pageMetadata(
+      `${item.country.name} Public Holidays ${year} | Holiday Atlas`,
+      hasHolidays ? `Browse the ${year} calendar of nationwide public holidays in ${item.country.name}.`
+        : `Nationwide public holiday data is unavailable for ${item.country.name} in ${year}.`,
+      calendarPath(code, year),
+    ),
+    ...(!hasHolidays && { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function CountryCalendar({ params }: Props) {
@@ -81,7 +86,7 @@ export default async function CountryCalendar({ params }: Props) {
               </li>
             ))}
           </ul>
-      ) : <p className="results-empty">No nationwide public holidays are recorded for {year}.</p>}
+      ) : <p className="results-empty">Nationwide public holiday data is unavailable for {year}. Try another year or check an official calendar.</p>}
     </main>
   );
 }

@@ -1,0 +1,33 @@
+name: Calendar checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.19.0
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run data:check --if-present
+      - run: npm run build
+      - name: Test the production server
+        run: |
+          npm start -- --hostname 127.0.0.1 > "$RUNNER_TEMP/atlas.log" 2>&1 &
+          atlas_pid=$!
+          trap 'kill "$atlas_pid" 2>/dev/null || true; cat "$RUNNER_TEMP/atlas.log"' EXIT
+          curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/robots.txt > /dev/null
+          npm run test:smoke

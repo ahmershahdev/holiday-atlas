@@ -1,6 +1,6 @@
 import Link from "next/link";
 import JsonLd from "../json-ld";
-import { countries, years } from "../lib/calendars";
+import { countries, getAvailableCountryCodes, years } from "../lib/calendars";
 import { breadcrumbList, pageMetadata } from "../lib/seo";
 import CountryDirectory from "./country-directory";
 
@@ -12,11 +12,15 @@ export const metadata = pageMetadata(
   "/countries",
 );
 
-export default function Countries() {
+export default async function Countries() {
   const currentYear = new Date().getUTCFullYear();
   const defaultYear = years.reduce((closest, year) =>
     Math.abs(year - currentYear) < Math.abs(closest - currentYear) ? year : closest
   );
+  const unavailableByYear = Object.fromEntries(await Promise.all(years.map(async (year) => {
+    const available = await getAvailableCountryCodes(year);
+    return [year, countries.filter(({ code }) => !available.has(code)).map(({ code }) => code)];
+  })));
   return (
     <main id="main-content" className="internal-page">
       <JsonLd graph={[breadcrumbList([{ name: "Home", path: "/" }, { name: "Country index", path: "/countries" }])]} />
@@ -27,7 +31,7 @@ export default function Countries() {
         <h1>Country index</h1>
         <p>Find public holiday calendars for countries and territories.</p>
       </header>
-      <CountryDirectory countries={countries} years={years} defaultYear={defaultYear} />
+      <CountryDirectory countries={countries} years={years} defaultYear={defaultYear} unavailableByYear={unavailableByYear} />
     </main>
   );
 }

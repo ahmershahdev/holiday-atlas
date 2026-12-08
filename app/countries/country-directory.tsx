@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { calendarPath } from "../lib/calendar-path";
 
-export default function CountryDirectory({ countries, years, defaultYear }: {
+export default function CountryDirectory({ countries, years, defaultYear, unavailableByYear }: {
   countries: { code: string; name: string }[];
   years: number[];
   defaultYear: number;
+  unavailableByYear: Record<number, string[]>;
 }) {
   const [query, setQuery] = useState("");
   const [year, setYear] = useState(defaultYear);
@@ -32,6 +33,7 @@ export default function CountryDirectory({ countries, years, defaultYear }: {
   }
 
   const normalizedQuery = query.trim().toLocaleLowerCase("en");
+  const unavailable = new Set(unavailableByYear[year]);
   const matches = countries.filter(({ name, code }) =>
     name.toLocaleLowerCase("en").includes(normalizedQuery) || code.toLowerCase() === normalizedQuery
   );
@@ -54,7 +56,10 @@ export default function CountryDirectory({ countries, years, defaultYear }: {
             <li key={code}>
               <Link href={calendarPath(code, year)} prefetch={false}>
                 <span className={`country-flag fi fi-${code.toLowerCase()}`} aria-hidden="true" />
-                {name}
+                <span>
+                  {name}
+                  {unavailable.has(code) && <small>Holiday data unavailable</small>}
+                </span>
               </Link>
             </li>
           ))}

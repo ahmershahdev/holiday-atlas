@@ -10,6 +10,12 @@ async function page(pathname) {
   return response.text();
 }
 
+function calendarRow(html, date) {
+  const row = [...html.matchAll(/<tr\b[^>]*>.*?<\/tr>/gs)].find(([line]) => line.includes(`dateTime="${date}"`));
+  assert.ok(row, `Expected a calendar row for ${date}`);
+  return row[0];
+}
+
 test("date results match the holiday snapshot and validate the requested day", async () => {
   const data = await request("/api/holidays?date=2026-08-14");
   assert.equal(data.status, 200);
@@ -33,6 +39,10 @@ test("comparison handles different weekends, coverage limits, and overlapping ho
   assert.match(christmas, /Both observe a holiday/);
   const unknown = await page("/compare?first=mx&second=pk&start=2028-12-31");
   assert.match(unknown, /Working-day rules are unavailable for this pair/);
+  const crossYear = (await page("/compare?first=lk&second=us&start=2027-12-20")).replaceAll("<!-- -->", "");
+  assert.match(crossYear, /Holiday data is unavailable for Sri Lanka in 2028\./);
+  assert.doesNotMatch(crossYear, /Holiday data is unavailable for United States/);
+  assert.match(crossYear, /Christmas Day/);
   const same = await page("/compare?first=pk&second=pk&start=2026-08-14");
   assert.match(same, /Choose two different countries/);
 });
@@ -62,6 +72,10 @@ test("regional and market views show real differences, date status, and sources"
   assert.match(victoria, /Confirmed/);
   assert.match(victoria, /fairwork\.gov\.au/);
   assert.doesNotMatch(await page("/regional?calendar=NSW&year=2026"), /Melbourne Cup Day/);
+  const canberra = calendarRow(await page("/regional?calendar=ACT&year=2027"), "2027-04-25");
+  assert.match(canberra, /Additional public holiday for Anzac Day/);
+  assert.match(canberra, /Confirmed/);
+  assert.match(canberra, /cmtedd\.act\.gov\.au/);
 
   for (const code of ["XNYS", "XNAS", "XLON"]) {
     const market = await page(`/markets?calendar=${code}&year=2026`);
@@ -69,12 +83,35 @@ test("regional and market views show real differences, date status, and sources"
     assert.match(market, /Early close/);
     assert.match(market, /Confirmed/);
   }
-  assert.match(await page("/markets?calendar=XNYS&year=2025"), /Estimated/);
+  const nasdaq = calendarRow(await page("/markets?calendar=XNAS&year=2026"), "2026-12-24");
+  assert.match(nasdaq, /Early close/);
+  assert.match(nasdaq, /Confirmed/);
+  assert.match(nasdaq, /nasdaq\.com\/holidayandtradinghours/);
+  const london = calendarRow(await page("/markets?calendar=XLON&year=2028"), "2028-12-29");
+  assert.match(london, /Early close/);
+  assert.match(london, /Confirmed/);
+  assert.match(london, /londonstockexchange\.com/);
+  const estimate = calendarRow(await page("/markets?calendar=XNAS&year=2028"), "2028-07-03");
+  assert.match(estimate, /Estimated/);
+  assert.match(estimate, /github\.com\/vacanza\/holidays/);
+});
+
+test("country-years with unavailable data stay readable without publishing an empty export", async () => {
+  const empty = (await page("/countries/lk/2028")).replaceAll("<!-- -->", "");
+  assert.match(empty, /Nationwide public holiday data is unavailable for 2028/);
+  assert.match(empty, /<meta name="robots" content="noindex, follow"/);
+  assert.doesNotMatch(empty, /Download calendar \(\.ics\)/);
+  const download = await request("/countries/lk/2028/calendar.ics");
+  assert.equal(download.status, 404);
+  assert.match(await download.text(), /Holiday data is unavailable/);
+  assert.match(await page("/countries/lk/2027"), /Download calendar \(\.ics\)/);
 });
 
 test("new pages are discoverable and country directory URLs still work", async () => {
   const sitemap = await page("/sitemap.xml");
   for (const pathname of ["/compare", "/regional", "/markets", "/countries/pk/2026"]) assert.ok(sitemap.includes(`${pathname}</loc>`));
+  assert.ok(sitemap.includes("/countries/lk/2027</loc>"));
+  assert.ok(!sitemap.includes("/countries/lk/2028</loc>"));
   const directory = await page("/countries?year=2027");
   assert.match(directory, /id="calendar-year"/);
   assert.match(directory, /rel="canonical" href="https?:\/\/[^"]+\/countries"/);
@@ -85,6 +122,9 @@ test("text exports include planning tools and the new calendar data", async () =
   for (const pathname of ["/compare", "/regional", "/markets"]) assert.ok(index.includes(pathname + ")"));
   const full = await page("/llms-full.txt");
   assert.match(full, /\/countries\/pk\/2026\/calendar\.ics/);
+  assert.match(full, /\/countries\/lk\/2028\n\nNationwide public holiday data is unavailable for this year\./);
+  assert.doesNotMatch(full, /\/countries\/lk\/2028\/calendar\.ics/);
   assert.match(full, /Melbourne Cup Day \(Public holiday, Confirmed\)/);
   assert.match(full, /Early close, Confirmed/);
+  assert.match(full, /Early close, Estimated\) — https:\/\/github\.com\/vacanza\/holidays/);
 });
